@@ -1,0 +1,3343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUPEB PREP — Powered by KLASH WORLD</title>
+  <style>
+    :root {
+      --bg-outer: #05112b;
+      --bg-mid: #092152;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --blue-primary: #1453d6;
+      --blue-dark: #0b2a6f;
+      --blue-soft: #e0ecff;
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-soft: #fef3c7;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.55), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.25), transparent 35%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-outer) 100%);
+      color: var(--text-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 86px;
+    }
+
+    body.exam-lock-active,
+    body.exam-lock-active * {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    @media print {
+      body.exam-lock-active .exam-protected-zone {
+        display: none !important;
+      }
+    }
+
+    .top-brand {
+      width: 100%;
+      max-width: 520px;
+      padding: 14px 16px 10px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .top-brand-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .top-brand-main span {
+      color: var(--gold-bright);
+    }
+
+    .top-brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .top-brand-powered {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(11, 42, 111, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .quick-views {
+      width: 100%;
+      max-width: 520px;
+      padding: 0 14px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-views::-webkit-scrollbar {
+      display: none;
+    }
+
+    .qview-chip {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(11, 42, 111, 0.75);
+      color: #e2e8f0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .qview-chip.active {
+      background: var(--gold-bright);
+      color: #0f172a;
+      border-color: var(--gold-bright);
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      background: #f8fafc;
+      border-radius: 28px;
+      border: 4px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      margin: 0 12px;
+    }
+
+    .screen-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .screen-header-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+      text-align: center;
+      flex: 1;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .screen-body {
+      padding: 16px;
+      min-height: 540px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: pageFade 0.18s ease;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .notice {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .notice.show { display: block; }
+    .notice.info { background: var(--blue-soft); color: var(--blue-dark); border: 1px solid #93c5fd; }
+    .notice.ok { background: var(--green-soft); color: #14532d; border: 1px solid #86efac; }
+    .notice.err { background: var(--red-soft); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .broadcast-strip {
+      display: none;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .broadcast-strip.show { display: block; }
+
+    .white-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .spotlight-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid var(--gold-bright);
+    }
+
+    .tournament-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #93c5fd;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .info-text {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .subj-pill {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .subj-pill.active-pick {
+      background: var(--gold-soft);
+      color: #92400e;
+      border-color: var(--gold-bright);
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue-primary);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--blue-primary); color: #ffffff; }
+    .btn-gold { background: var(--gold-bright); color: #0f172a; }
+    .btn-light { background: var(--bg-soft); color: var(--text-dark); border: 1px solid #cbd5e1; }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-red { background: var(--red); color: #ffffff; }
+    .btn-row { display: flex; gap: 8px; }
+
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--blue-primary);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .menu-row {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .menu-row:hover { border-color: #93c5fd; }
+
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .menu-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .promo-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 13px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .cbt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .timer-pill {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .timer-pill.urgent {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .q-prompt {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .opt-card {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .opt-card.selected {
+      border-color: var(--blue-primary);
+      background: var(--blue-soft);
+    }
+
+    .opt-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-soft);
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-card.selected .opt-badge {
+      background: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .ring-wrap {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue-primary) var(--pct, 0%), #e2e8f0 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .ring-inner {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bars-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 90px;
+      padding-top: 12px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 6px 6px 0 0;
+      background: var(--blue-primary);
+      min-height: 8px;
+    }
+
+    .bar-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .lb-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .user-record {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      font-size: 12px;
+    }
+
+    .acc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .gate-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .gate-tab {
+      border: 1px solid #cbd5e1;
+      background: var(--bg-soft);
+      color: var(--text-dark);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .gate-tab.active {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border-color: var(--blue-primary);
+    }
+
+    .creator-footer {
+      width: 100%;
+      max-width: 440px;
+      margin: 12px 12px 6px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(11, 42, 111, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .creator-footer a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .winner-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 17, 43, 0.78);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .winner-modal.open { display: flex; }
+
+    .winner-box {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border: 3px solid var(--gold-bright);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 6px 8px;
+      z-index: 50;
+    }
+
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 10px;
+    }
+
+    .bnav-btn.active {
+      color: var(--blue-primary);
+      background: var(--blue-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-brand">
+    <div class="top-brand-main">🎓 JUPEB <span>PREP</span></div>
+    <div class="top-brand-sub">19 Subjects • Literary Texts • Theory & OBJ</div>
+    <div class="top-brand-powered">Powered by KLASH WORLD • Created by Rufai Ikhlas Ajibola</div>
+  </div>
+
+  <!-- Top Chips (Hidden until signed in) -->
+  <div id="top-quick-views" class="quick-views" aria-label="Quick Screens" style="display:none;">
+    <button type="button" class="qview-chip active" data-page="home">Home</button>
+    <button type="button" class="qview-chip" data-page="account">Account</button>
+    <button type="button" class="qview-chip" data-page="about-jupeb">About JUPEB</button>
+    <button type="button" class="qview-chip" data-page="generator">Question Generator</button>
+    <button type="button" class="qview-chip" data-page="theory">Theory Practice</button>
+    <button type="button" class="qview-chip" data-page="novels">Novels & Texts</button>
+    <button type="button" class="qview-chip" data-page="points">Points Calc</button>
+    <button type="button" class="qview-chip" data-page="leaderboard">Leaderboard</button>
+    <button type="button" class="qview-chip" data-page="admin">Admin</button>
+    <button type="button" class="qview-chip" data-page="profile">Profile</button>
+  </div>
+
+  <div class="phone-frame">
+    <div class="screen-header">
+      <button type="button" id="hdr-home-btn" class="icon-btn" title="Home">☰</button>
+      <div id="screen-title" class="screen-header-title">JUPEB Prep Entry</div>
+      <button type="button" id="hdr-profile-btn" class="icon-btn" title="Profile">👤</button>
+    </div>
+
+    <div class="screen-body">
+      <div id="broadcast-banner" class="broadcast-strip"></div>
+      <div id="notice" class="notice"></div>
+
+      <!-- 0. MANDATORY ENTRY GATE (SIGN UP OR LOG IN FIRST) -->
+      <section id="page-entry-gate" class="page active">
+        <div class="white-card">
+          <div class="section-label">Sign Up or Log In to Enter JUPEB PREP</div>
+          <p class="info-text" style="color:var(--text-muted); margin-bottom:12px;">
+            Create an account or log into your existing account first. Once logged in, your session stays saved automatically.
+          </p>
+
+          <div class="gate-tabs">
+            <button type="button" id="gate-tab-signup" class="gate-tab active">Sign Up</button>
+            <button type="button" id="gate-tab-login" class="gate-tab">Log In</button>
+          </div>
+
+          <form id="gate-signup-form">
+            <div class="field">
+              <label for="gate-su-name">Full Name</label>
+              <input id="gate-su-name" type="text" placeholder="Enter your full name" required />
+            </div>
+            <div class="field">
+              <label for="gate-su-dob">Date of Birth</label>
+              <input id="gate-su-dob" type="date" required />
+            </div>
+            <div class="field">
+              <label for="gate-su-religion">Are you Muslim or Christian?</label>
+              <select id="gate-su-religion" required>
+                <option value="">Select preference</option>
+                <option value="Christian">Christian (CRS)</option>
+                <option value="Muslim">Muslim (IRS)</option>
+                <option value="Other / Prefer not to specify">Other / Prefer not to specify</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gate-su-email">Email Address</label>
+              <input id="gate-su-email" type="email" placeholder="Enter your email address" required />
+            </div>
+            <div class="field">
+              <label for="gate-su-course">Course Willing to Study</label>
+              <input id="gate-su-course" type="text" placeholder="e.g., Law, Medicine & Surgery, Accounting" required />
+            </div>
+            <div class="field">
+              <label for="gate-su-uni">Target University</label>
+              <input id="gate-su-uni" type="text" placeholder="e.g., UNIOSUN, UNILAG, UI" required />
+            </div>
+            <div class="field">
+              <label for="gate-su-pass">Create Password</label>
+              <input id="gate-su-pass" type="password" placeholder="Create your password" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Sign Up & Enter App</button>
+          </form>
+
+          <form id="gate-login-form" style="display:none;">
+            <div class="field">
+              <label for="gate-li-id">Registered Email or Full Name</label>
+              <input id="gate-li-id" type="text" placeholder="Enter your registered email or full name" required />
+            </div>
+            <div class="field">
+              <label for="gate-li-pass">Password</label>
+              <input id="gate-li-pass" type="password" placeholder="Enter your password" required />
+            </div>
+            <button type="submit" class="btn btn-gold">Log In & Enter App</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 1. HOME -->
+      <section id="page-home" class="page">
+        <div class="white-card">
+          <div style="font-size:18px; font-weight:900;">Welcome, <span id="dash-user">Student</span>!</div>
+          <div id="dash-sub" class="info-text" style="color:var(--text-muted); margin-top:2px;">Keep pushing towards excellence.</div>
+          <div id="dash-three-subjects" class="pill-row"></div>
+        </div>
+
+        <!-- Daily Best Student Spotlight (Resets Daily at 12:00 Midnight) -->
+        <div class="white-card spotlight-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="section-label" style="margin:0; color:#92400e;">🏅 Daily Best Student (Practice)</span>
+            <span id="daily-best-date" style="font-size:11px; font-weight:700; color:#92400e;"></span>
+          </div>
+          <div id="daily-best-body" class="info-text" style="font-weight:700; color:#0f172a;">
+            No daily CBT score posted yet today.
+          </div>
+        </div>
+
+        <!-- 3-Slot Tournament Card (Immediate Score & Leaderboard Update) -->
+        <div class="white-card tournament-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="section-label" style="margin:0; color:var(--blue-dark);">🏆 3-Slot JUPEB Tournament</span>
+            <span id="sat-countdown-badge" class="subj-pill active-pick"></span>
+          </div>
+          <div id="sat-tournament-desc" class="info-text" style="margin-bottom:8px;">
+            Select 3 distinct subjects across Slot 1, Slot 2, and Slot 3. Strictly 1 attempt per cycle; your score appears immediately after submitting and updates the Tournament Leaderboard right away.
+          </div>
+          <div id="sat-champion-line" class="info-text" style="font-weight:700; color:var(--blue-dark); margin-bottom:8px;">
+            Champion: Checking standings...
+          </div>
+          <button type="button" id="btn-start-tournament" class="btn btn-primary" style="margin-bottom:6px;">Enter 3-Slot Tournament</button>
+          <button type="button" id="btn-home-sat-preview" class="btn btn-light" style="display:none;">Preview Tournament Questions</button>
+        </div>
+
+        <div class="stats-3">
+          <div class="stat-box">
+            <div id="stat-q-count" class="stat-val">0</div>
+            <div class="stat-lbl">Saved Qs</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-t-count" class="stat-val">0</div>
+            <div class="stat-lbl">Tests</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-avg" class="stat-val">0%</div>
+            <div class="stat-lbl">Average</div>
+          </div>
+        </div>
+
+        <div class="section-label">Continue Learning</div>
+
+        <button type="button" id="home-create-account-btn" class="menu-row" data-page="account">
+          <div class="menu-left">
+            <div class="menu-icon">📝</div>
+            <div>
+              <div style="font-size:13px; font-weight:800;">Account Details</div>
+              <div style="font-size:11px; color:var(--text-muted);">Set course, university, faith & 3 subjects</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button type="button" class="menu-row" data-page="about-jupeb">
+          <div class="menu-left">
+            <div class="menu-icon">🎓</div>
+            <div>
+              <div style="font-size:13px; font-weight:800;">Learn About JUPEB</div>
+              <div style="font-size:11px; color:var(--text-muted);">Full guide & candidate details form</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button type="button" class="menu-row" data-page="generator">
+          <div class="menu-left">
+            <div class="menu-icon">⚡</div>
+            <div>
+              <div style="font-size:13px; font-weight:800;">Question Generator</div>
+              <div style="font-size:11px; color:var(--text-muted);">Once-in-a-lifetime OBJ (Texts + Devices/Theory)</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button type="button" class="menu-row" data-page="theory">
+          <div class="menu-left">
+            <div class="menu-icon">✍️</div>
+            <div>
+              <div style="font-size:13px; font-weight:800;">Theory Questions & Strict Examiner</div>
+              <div style="font-size:11px; color:var(--text-muted);">Strict marking-scheme grading & deductions</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button type="button" class="menu-row" data-page="novels">
+          <div class="menu-left">
+            <div class="menu-icon">📚</div>
+            <div>
+              <div style="font-size:13px; font-weight:800;">Novels & Literary Texts</div>
+              <div style="font-size:11px; color:var(--text-muted);">Set texts for Literature in English</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button type="button" class="menu-row" data-page="points">
+          <div class="menu-left">
+            <div class="menu-icon">🧮</div>
+            <div>
+              <div style="font-size:13px; font-weight:800;">JUPEB Points Calculator</div>
+              <div style="font-size:11px; color:var(--text-muted);">Check your aggregate out of 16</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <div class="promo-gold" data-page="leaderboard">
+          <span>View Separate Practice & Tournament Leaderboards</span>
+          <span>🏆</span>
+        </div>
+      </section>
+
+      <!-- 2. ACCOUNT SETTINGS -->
+      <section id="page-account" class="page">
+        <div class="white-card">
+          <div class="section-label">Student Account Details</div>
+          <p class="info-text" style="color:var(--text-muted); margin-bottom:12px;">
+            Accounts are keyed by email/login. Real names appear on leaderboards, and your desired course, university, and faith shape your 3 subjects.
+          </p>
+
+          <form id="account-form">
+            <div class="field">
+              <label for="acc-fullname">Full Name (Displayed on Leaderboards)</label>
+              <input id="acc-fullname" type="text" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="field">
+              <label for="acc-dob">Date of Birth</label>
+              <input id="acc-dob" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="acc-religion">Are you Muslim or Christian?</label>
+              <select id="acc-religion" required>
+                <option value="">Select preference</option>
+                <option value="Christian">Christian (CRS)</option>
+                <option value="Muslim">Muslim (IRS)</option>
+                <option value="Other / Prefer not to specify">Other / Prefer not to specify</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="acc-email">Email Address (Account Key)</label>
+              <input id="acc-email" type="email" placeholder="Enter your email address" required />
+            </div>
+
+            <div class="field">
+              <label for="acc-course">Course Willing to Study</label>
+              <input id="acc-course" type="text" placeholder="e.g., Law, Medicine & Surgery, Accounting, Mass Comm" required />
+            </div>
+
+            <div class="field">
+              <label for="acc-university">Target University</label>
+              <input id="acc-university" type="text" placeholder="e.g., UNIOSUN, UNILAG, UI" required />
+            </div>
+
+            <div class="field">
+              <label for="acc-password">Account Password</label>
+              <input id="acc-password" type="password" placeholder="Set or update password" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Account & Continue</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. LEARN ABOUT JUPEB & CANDIDATE FORM -->
+      <section id="page-about-jupeb" class="page">
+        <div class="white-card">
+          <div class="section-label">Complete Guide: What JUPEB Is & How It Works</div>
+          <p class="info-text" style="margin-bottom:8px;">
+            The <strong>Joint Universities Preliminary Examinations Board (JUPEB)</strong> is an advanced-level academic programme in Nigeria that prepares candidates for <strong>Direct Entry admission into 200 Level</strong> in participating universities without repeating UTME for entry.
+          </p>
+          <p class="info-text" style="margin-bottom:8px;">
+            <strong>1. Three-Subject Structure:</strong> Candidates offer <strong>three (3) approved subjects</strong> aligned with their intended course (for example, Literature in English, Government, and CRS/IRS/History for Law or Humanities; Mathematics, Economics, and Accounting/Business Studies for Management; Biology, Chemistry, and Physics for Sciences).
+          </p>
+          <p class="info-text" style="margin-bottom:8px;">
+            <strong>2. Grading & 16-Point Aggregate Scale:</strong> Subjects are graded from <strong>A (5 points)</strong>, <strong>B (4 points)</strong>, <strong>C (3 points)</strong>, <strong>D (2 points)</strong>, and <strong>E (1 point)</strong> to <strong>F (0 points)</strong>. Passing all three subjects without an F earns <strong>+1 bonus point</strong>, up to <strong>16 points</strong>.
+          </p>
+          <p class="info-text" style="margin-bottom:8px;">
+            <strong>3. Assessments & Final Exams:</strong> Final JUPEB performance combines Continuous Assessment (CA) with end-of-session examinations across your three subjects.
+          </p>
+          <p class="info-text">
+            <strong>4. O'Level Requirement:</strong> Universities still require the mandatory O'Level credit passes (WAEC, NECO, or NABTEB) for your chosen course alongside your JUPEB points.
+          </p>
+        </div>
+
+        <div class="white-card">
+          <div class="section-label">Candidate Details Form (Shapes Your 3 Subjects)</div>
+          <p class="info-text" style="color:var(--text-muted); margin-bottom:12px;">
+            Fill in your name, date of birth, whether you are Muslim or Christian, and your study preferences.
+          </p>
+
+          <form id="jupeb-info-form">
+            <div class="field">
+              <label for="j-name">Full Name</label>
+              <input id="j-name" type="text" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="field">
+              <label for="j-dob">Date of Birth</label>
+              <input id="j-dob" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="j-religion">Are you Muslim or Christian?</label>
+              <select id="j-religion">
+                <option value="">Select preference</option>
+                <option value="Christian">Christian (CRS)</option>
+                <option value="Muslim">Muslim (IRS)</option>
+                <option value="Other / Prefer not to specify">Other / Prefer not to specify</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="j-gender">Gender</label>
+              <select id="j-gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="j-phone">Phone Number</label>
+              <input id="j-phone" type="tel" placeholder="Enter phone number" />
+            </div>
+
+            <div class="field">
+              <label for="j-course">Course Willing to Study</label>
+              <input id="j-course" type="text" placeholder="e.g., Law, Medicine, Economics, Mass Comm" />
+            </div>
+
+            <div class="field">
+              <label for="j-uni">Target University</label>
+              <input id="j-uni" type="text" placeholder="Enter target university" />
+            </div>
+
+            <div class="field">
+              <label for="j-combo">3 Subjects (Optional — auto-selected from your course & faith if left blank)</label>
+              <input id="j-combo" type="text" placeholder="e.g., Literature in English, Government" />
+            </div>
+
+            <button type="submit" class="btn btn-gold">Save Details & Update 3 Subjects</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. QUESTION GENERATOR (20, 30, 50, 100 — ONCE-IN-A-LIFETIME) -->
+      <section id="page-generator" class="page">
+        <div class="white-card" style="background:linear-gradient(135deg, #0b2a6f, #1453d6); color:#fff; text-align:center;">
+          <div style="font-size:16px; font-weight:900;">⚡ Question Generator</div>
+          <div style="font-size:12px; color:#dbeafe; margin-top:3px;">Once-in-a-lifetime questions • Literature mixes Texts + Devices/Theory</div>
+          <div id="gen-selected-three" class="pill-row" style="justify-content:center;"></div>
+        </div>
+
+        <div class="white-card">
+          <div class="field">
+            <label for="gen-subject">Subject</label>
+            <select id="gen-subject"></select>
+          </div>
+
+          <div class="field">
+            <label for="gen-level">Difficulty</label>
+            <select id="gen-level">
+              <option value="JUPEB Examination Level">JUPEB Examination Level</option>
+              <option value="Foundation Drill">Foundation Drill</option>
+              <option value="Advanced Mock">Advanced Mock</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gen-count">Number of Questions</label>
+            <select id="gen-count">
+              <option value="20" selected>20 Questions</option>
+              <option value="30">30 Questions</option>
+              <option value="50">50 Questions</option>
+              <option value="100">100 Questions</option>
+            </select>
+          </div>
+
+          <button type="button" id="btn-generate" class="btn btn-primary">Generate & Save Questions</button>
+        </div>
+      </section>
+
+      <!-- 5. THEORY PRACTICE & STRICT EXAMINER GRADING -->
+      <section id="page-theory" class="page">
+        <div class="white-card" style="background:linear-gradient(135deg, #0b2a6f, #1453d6); color:#fff;">
+          <div style="font-size:16px; font-weight:900;">✍️ Theory Questions & Strict Examiner</div>
+          <div style="font-size:12px; color:#dbeafe; margin-top:3px;">Graded strictly like a JUPEB examiner—no encouraging fluff for weak or incomplete points.</div>
+        </div>
+
+        <div class="white-card">
+          <div class="field">
+            <label for="th-subject">Subject</label>
+            <select id="th-subject"></select>
+          </div>
+
+          <div class="field">
+            <label for="th-count">Number of Theory Questions</label>
+            <select id="th-count">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+
+          <button type="button" id="btn-gen-theory" class="btn btn-gold">Get Theory Questions</button>
+        </div>
+
+        <div id="theory-output"></div>
+      </section>
+
+      <!-- 6. NOVELS & LITERARY TEXTS -->
+      <section id="page-novels" class="page">
+        <div class="white-card">
+          <div class="section-label">Literature in English — Prescribed Novels & Texts</div>
+          <p class="info-text" style="color:var(--text-muted); margin-bottom:10px;">
+            Literature in English questions combine prescribed texts with literary devices, techniques, and literary theory.
+          </p>
+          <div id="novels-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. PRACTICE / 3-SLOT TOURNAMENT SESSION -->
+      <section id="page-cbt" class="page exam-protected-zone">
+        <div class="white-card">
+          <div class="cbt-top">
+            <span id="cbt-timer-pill" class="timer-pill">⏱ Time: <span id="cbt-clock">30:00</span></span>
+            <span id="cbt-counter" style="color:var(--text-muted);">1 / 1</span>
+          </div>
+          <div id="cbt-mode-label" style="font-size:11px; font-weight:800; color:var(--blue-primary); margin-bottom:6px;"></div>
+
+          <div id="cbt-q-text" class="q-prompt"></div>
+          <div id="cbt-options"></div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" id="btn-prev-q" class="btn btn-light">Previous</button>
+            <button type="button" id="btn-next-q" class="btn btn-primary">Next</button>
+          </div>
+          <button type="button" class="btn btn-green" style="margin-top:8px;" data-page="confirm">Submit Session</button>
+        </div>
+      </section>
+
+      <!-- 8. SUBMIT CONFIRMATION -->
+      <section id="page-confirm" class="page">
+        <div class="white-card" style="text-align:center; padding:24px 16px;">
+          <div style="width:52px; height:52px; border-radius:50%; background:var(--gold-soft); color:#b45309; font-size:26px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">!</div>
+          <div style="font-size:17px; font-weight:900;">Submit Session?</div>
+          <div id="confirm-summary" style="font-size:12px; color:var(--text-muted); margin:8px 0 18px;"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-light" data-page="cbt">Cancel</button>
+            <button type="button" id="btn-finalize-exam" class="btn btn-primary">Submit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. RESULTS SUMMARY + ACCURACY + WHATSAPP FLEX -->
+      <section id="page-results" class="page">
+        <div class="white-card" style="text-align:center;">
+          <div style="font-size:32px;">🏆</div>
+          <div style="font-size:15px; font-weight:800; margin-top:4px;">Session Completed!</div>
+          <div id="res-end-reason" style="font-size:11px; font-weight:700; color:var(--blue-dark); margin-top:2px;"></div>
+          <div id="res-score" style="font-size:30px; font-weight:900; color:var(--blue-primary); margin:4px 0;">0 / 0</div>
+          <div id="res-pct" style="font-size:13px; font-weight:800; color:var(--green);">0% Score</div>
+          <div id="res-board-note" class="info-text" style="color:var(--text-muted); margin-top:4px;">Score and name uploaded to leaderboard immediately.</div>
+
+          <div class="stats-3" style="margin-top:14px; text-align:left;">
+            <div class="stat-box">
+              <div id="res-correct" class="stat-val" style="color:var(--green);">0</div>
+              <div class="stat-lbl">Correct</div>
+            </div>
+            <div class="stat-box">
+              <div id="res-wrong" class="stat-val" style="color:var(--red);">0</div>
+              <div class="stat-lbl">Incorrect</div>
+            </div>
+            <div class="stat-box">
+              <div id="res-unans" class="stat-val" style="color:var(--text-muted);">0</div>
+              <div class="stat-lbl">Unanswered</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-page="review">Review Answers</button>
+            <button type="button" class="btn btn-light" data-page="leaderboard">Leaderboard</button>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <div class="section-label">Subject Accuracy Breakdown</div>
+          <div id="res-subject-accuracy"></div>
+        </div>
+
+        <div class="white-card">
+          <div class="section-label">Share Result on WhatsApp</div>
+          <div id="res-share-preview" class="info-text" style="margin-bottom:8px;"></div>
+          <div class="btn-row">
+            <a id="res-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green">Share on WhatsApp</a>
+            <button type="button" id="btn-copy-share" class="btn btn-light">Copy Flex</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ANSWER REVIEW (WITH 1-LINE EXPLANATIONS) -->
+      <section id="page-review" class="page">
+        <div id="review-list"></div>
+        <button type="button" class="btn btn-light" data-page="results">Back to Results</button>
+      </section>
+
+      <!-- 11. PERFORMANCE TRACKING -->
+      <section id="page-progress" class="page">
+        <div class="white-card" style="text-align:center;">
+          <div id="perf-ring" class="ring-wrap">
+            <div class="ring-inner">
+              <div id="perf-pct" style="font-size:22px; font-weight:900; color:var(--blue-primary);">0%</div>
+              <div style="font-size:10px; color:var(--text-muted); font-weight:700;">Overall Score</div>
+            </div>
+          </div>
+
+          <div class="stats-3">
+            <div class="stat-box">
+              <div id="perf-c" class="stat-val" style="color:var(--green);">0</div>
+              <div class="stat-lbl">Correct</div>
+            </div>
+            <div class="stat-box">
+              <div id="perf-w" class="stat-val" style="color:var(--red);">0</div>
+              <div class="stat-lbl">Incorrect</div>
+            </div>
+            <div class="stat-box">
+              <div id="perf-t" class="stat-val">0</div>
+              <div class="stat-lbl">Total</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <div class="section-label">Your Progress</div>
+          <div id="progress-bars" class="bars-row"></div>
+        </div>
+      </section>
+
+      <!-- 12. JUPEB POINTS CALCULATOR -->
+      <section id="page-points" class="page">
+        <div class="white-card">
+          <div class="section-label">JUPEB Aggregate Points Calculator</div>
+          <p class="info-text" style="color:var(--text-muted); margin-bottom:12px;">
+            A = 5, B = 4, C = 3, D = 2, E = 1, F = 0 (+1 bonus if no F; max 16).
+          </p>
+          <div class="field">
+            <label for="pts1">Subject 1 Grade</label>
+            <select id="pts1">
+              <option value="5">A (5)</option>
+              <option value="4" selected>B (4)</option>
+              <option value="3">C (3)</option>
+              <option value="2">D (2)</option>
+              <option value="1">E (1)</option>
+              <option value="0">F (0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pts2">Subject 2 Grade</label>
+            <select id="pts2">
+              <option value="5" selected>A (5)</option>
+              <option value="4">B (4)</option>
+              <option value="3">C (3)</option>
+              <option value="2">D (2)</option>
+              <option value="1">E (1)</option>
+              <option value="0">F (0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pts3">Subject 3 Grade</label>
+            <select id="pts3">
+              <option value="5">A (5)</option>
+              <option value="4" selected>B (4)</option>
+              <option value="3">C (3)</option>
+              <option value="2">D (2)</option>
+              <option value="1">E (1)</option>
+              <option value="0">F (0)</option>
+            </select>
+          </div>
+          <div class="promo-gold" style="cursor:default;">
+            <div>
+              <div>Total Points</div>
+              <div id="pts-formula" style="font-size:11px; font-weight:600;"></div>
+            </div>
+            <div id="pts-total" style="font-size:28px; font-weight:900;">14</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. SEPARATE PRACTICE & TOURNAMENT LEADERBOARDS -->
+      <section id="page-leaderboard" class="page">
+        <div class="white-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div class="section-label" style="margin:0;">Normal Practice Leaderboard (Midnight Reset)</div>
+            <button type="button" id="btn-refresh-lb" class="btn btn-light" style="width:auto; padding:5px 10px; font-size:11px;">Refresh</button>
+          </div>
+          <p class="info-text" style="color:var(--text-muted); margin-bottom:10px;">
+            Clears automatically at 12:00 midnight every day so yesterday's scores never remain.
+          </p>
+          <div id="leaderboard-list"></div>
+        </div>
+
+        <div class="white-card tournament-card">
+          <div class="section-label" style="color:var(--blue-dark);">3-Slot Tournament Leaderboard (Live Immediate)</div>
+          <p class="info-text" style="margin-bottom:8px;">
+            Updates immediately when participants finish their attempt. Equal scores are broken by earlier completion time.
+          </p>
+          <div id="tournament-leaderboard-list"></div>
+        </div>
+      </section>
+
+      <!-- 14. STRUCTURED ADMIN TAB WITH HIDDEN PASSWORD GATE -->
+      <section id="page-admin" class="page">
+        <div id="admin-lock-box" class="white-card">
+          <div class="section-label">Admin Access</div>
+          <p class="info-text" style="color:var(--text-muted); margin-bottom:10px;">
+            Enter the admin password to unlock tournament controls and candidate records.
+          </p>
+          <div class="field">
+            <label for="admin-pass-input">Admin Password</label>
+            <input id="admin-pass-input" type="password" placeholder="Enter admin password" />
+          </div>
+          <button type="button" id="btn-admin-unlock" class="btn btn-primary">Unlock Admin</button>
+        </div>
+
+        <div id="admin-unlocked-box" style="display:none;">
+          <!-- Group A: Tournament Controls (No Accumulate Button) -->
+          <div class="white-card tournament-card">
+            <div class="section-label" style="color:var(--blue-dark);">Tournament Controls</div>
+            <p id="adm-tourney-status" class="info-text" style="margin-bottom:10px; font-weight:700;"></p>
+            <div class="btn-row" style="margin-bottom:8px;">
+              <button type="button" id="btn-adm-toggle-lock" class="btn btn-light">Lock / Open Tournament</button>
+              <button type="button" id="btn-adm-new-tourney" class="btn btn-gold">Start New Tournament</button>
+            </div>
+          </div>
+
+          <div class="white-card tournament-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div class="section-label" style="margin:0; color:var(--blue-dark);">Tournament 50-Question Preview</div>
+              <button type="button" id="btn-load-sat-preview" class="btn btn-primary" style="width:auto; padding:6px 10px; font-size:11px;">Load Questions</button>
+            </div>
+            <p class="info-text" style="margin-bottom:8px;">
+              Inspect the 50 tournament questions ahead of time without recording an attempt.
+            </p>
+            <div id="sat-preview-list"></div>
+          </div>
+
+          <div class="white-card">
+            <div class="section-label">Broadcast Announcement Note</div>
+            <div class="field">
+              <label for="adm-announcement-input">Pinned Notice Shown on All Home Screens</label>
+              <textarea id="adm-announcement-input" rows="2" placeholder="Enter announcement or leave blank to clear..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-save-announcement" class="btn btn-primary">Publish Notice</button>
+              <button type="button" id="btn-clear-announcement" class="btn btn-light">Clear</button>
+            </div>
+          </div>
+
+          <div class="white-card">
+            <div class="section-label">Subscription Flag (Future Traffic)</div>
+            <div class="field">
+              <label for="adm-sub-flag">Subscriptions Status</label>
+              <select id="adm-sub-flag">
+                <option value="false">Disabled (Free Access)</option>
+                <option value="true">Enabled (Pro Ready)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="white-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div class="section-label" style="margin:0;">All Registered Users (<span id="adm-user-count">0</span>)</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" id="btn-adm-refresh-users" class="btn btn-light" style="width:auto; padding:6px 10px; font-size:11px;">Sync</button>
+                <button type="button" id="btn-admin-lock" class="btn btn-light" style="width:auto; padding:6px 10px; font-size:11px;">Lock</button>
+              </div>
+            </div>
+            <div id="admin-users-list"></div>
+          </div>
+
+          <div class="white-card">
+            <div class="section-label">Add Question to Bank</div>
+            <div class="field">
+              <label for="adm-subject">Subject</label>
+              <select id="adm-subject"></select>
+            </div>
+            <div class="field">
+              <label for="adm-q">Objective Question</label>
+              <input id="adm-q" type="text" placeholder="Enter question..." />
+            </div>
+            <div class="field">
+              <label for="adm-opts">4 Options (comma-separated)</label>
+              <input id="adm-opts" type="text" placeholder="Option A, Option B, Option C, Option D" />
+            </div>
+            <div class="field">
+              <label for="adm-ans">Correct Option Index (0–3)</label>
+              <select id="adm-ans">
+                <option value="0">0 (First)</option>
+                <option value="1">1 (Second)</option>
+                <option value="2">2 (Third)</option>
+                <option value="3">3 (Fourth)</option>
+              </select>
+            </div>
+            <button type="button" id="btn-adm-save" class="btn btn-gold">Save Question</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. PROFILE -->
+      <section id="page-profile" class="page">
+        <div class="white-card" style="text-align:center;">
+          <div style="width:62px; height:62px; border-radius:50%; background:var(--blue-soft); color:var(--blue-primary); font-size:26px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:8px;">👤</div>
+          <div id="prof-name" style="font-size:16px; font-weight:900;">Student</div>
+          <div id="prof-email" style="font-size:12px; color:var(--text-muted);">No email saved yet</div>
+          <div id="prof-meta" class="info-text" style="color:var(--blue-dark); font-weight:700; margin-top:6px;"></div>
+          <div id="prof-three-subjects" class="pill-row" style="justify-content:center;"></div>
+        </div>
+
+        <button type="button" class="menu-row" data-page="account">
+          <span>Edit Account, Course, Faith & University</span>
+          <span>›</span>
+        </button>
+        <button type="button" class="menu-row" data-page="about-jupeb">
+          <span>Learn About JUPEB & Candidate Form</span>
+          <span>›</span>
+        </button>
+        <button type="button" class="menu-row" data-page="admin">
+          <span>Open Admin Tab</span>
+          <span>›</span>
+        </button>
+        <button type="button" id="btn-reset-stats" class="menu-row">
+          <span style="color:var(--red); font-weight:800;">Reset Local Progress</span>
+          <span>›</span>
+        </button>
+      </section>
+    </div>
+  </div>
+
+  <!-- Creator Credit & Direct Contact -->
+  <footer class="creator-footer">
+    <div><strong>Created by Rufai Ikhlas Ajibola</strong></div>
+    <div>
+      WhatsApp: <a href="https://wa.me/2348062112118" target="_blank" rel="noopener noreferrer">08062112118</a> •
+      Email: <a href="mailto:vortexlabs201@gmail.com">vortexlabs201@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- 3-Slot Tournament Subject Selection Modal -->
+  <div id="sat-subject-modal" class="winner-modal">
+    <div class="winner-box" style="text-align:left;">
+      <div style="font-size:16px; font-weight:900; color:var(--blue-dark); margin-bottom:4px;">Select 3 Tournament Subjects</div>
+      <p class="info-text" style="color:var(--text-muted); margin-bottom:10px;">
+        Choose 3 distinct subjects for Slot 1, Slot 2, and Slot 3 (50 JUPEB objective questions).
+      </p>
+      <div class="field">
+        <label for="sat-slot-1">Slot 1 Subject</label>
+        <select id="sat-slot-1"></select>
+      </div>
+      <div class="field">
+        <label for="sat-slot-2">Slot 2 Subject</label>
+        <select id="sat-slot-2"></select>
+      </div>
+      <div class="field">
+        <label for="sat-slot-3">Slot 3 Subject</label>
+        <select id="sat-slot-3"></select>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="btn-cancel-sat-pick" class="btn btn-light">Cancel</button>
+        <button type="button" id="btn-confirm-sat-pick" class="btn btn-primary">Start 50-Q Tournament</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner-Only Congratulations Modal -->
+  <div id="winner-modal" class="winner-modal">
+    <div class="winner-box">
+      <div style="font-size:36px;">🏅</div>
+      <div id="winner-modal-title" style="font-size:17px; font-weight:900; color:var(--blue-dark); margin-top:6px;">Congratulations!</div>
+      <div id="winner-modal-text" class="info-text" style="margin:8px 0 14px;"></div>
+      <button type="button" id="btn-close-winner" class="btn btn-gold">Awesome, Continue</button>
+    </div>
+  </div>
+
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Primary Navigation" style="display:none;">
+    <button type="button" class="bnav-btn active" data-page="home"><span>🏠</span><span>Home</span></button>
+    <button type="button" class="bnav-btn" data-page="generator"><span>⚡</span><span>Practice</span></button>
+    <button type="button" class="bnav-btn" data-page="theory"><span>✍️</span><span>Theory</span></button>
+    <button type="button" class="bnav-btn" data-page="leaderboard"><span>🏆</span><span>Ranks</span></button>
+    <button type="button" class="bnav-btn" data-page="admin"><span>🔐</span><span>Admin</span></button>
+  </nav>
+
+  <script>
+    const FIREBASE_DB_URL = "https://jupeb-prep-default-rtdb.firebaseio.com";
+    const APP_LIVE_URL = "https://jupeb-cbt.vercel.app";
+    const CREATOR_NAME = "Rufai Ikhlas Ajibola";
+
+    const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+    const GROQ_SECRET = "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";
+    const GROQ_MODEL_NAME = "openai/gpt-oss-120b";
+    const ADMIN_PASSCODE = "2011";
+
+    const ALL_19_SUBJECTS = [
+      "Christian Religious Studies (CRS)", "French", "History", "Igbo",
+      "Islamic Religious Studies (IRS)", "Literature in English", "Music",
+      "Visual Arts", "Yoruba", "Accounting", "Business Studies",
+      "Economics", "Geography", "Government", "Agricultural Science",
+      "Biology", "Chemistry", "Mathematics", "Physics"
+    ];
+
+    const LITERATURE_WORKS_SUMMARY = [
+      "Gulliver's Travels by Jonathan Swift",
+      "Macbeth by William Shakespeare",
+      "The Mayor of Casterbridge by Thomas Hardy",
+      "The River Between by Ngũgĩ wa Thiong'o",
+      "Medea by Euripides",
+      "Every Day is for the Thief by Teju Cole",
+      "The Way of the World by William Congreve",
+      "Our Wives Have Gone Mad Again by Tracie Chima Utoh-Ezeajugh",
+      "Alaafin Aole Arogangan by S.O. Solanke",
+      "Poems: 'The Sun on This Rubble' (Dennis Brutus), 'Amoretti LXVII' (Edmund Spenser), 'To the Tyrants of the World' (Aboul-Qacem Echebbi), 'A Valediction: Forbidding Mourning' (John Donne), and 'Street College' (Gbemisola Adeoti)",
+      "Plus literary techniques, literary devices (irony, satire, foreshadowing, symbolism, motif, foil, enjambment, dramatic monologue), and general literary theory/analysis"
+    ];
+
+    const NOVEL_ITEMS = [
+      { title: "Gulliver's Travels", author: "Jonathan Swift • Novel", url: "https://www.gutenberg.org/ebooks/829" },
+      { title: "Macbeth", author: "William Shakespeare • Play", url: "https://www.gutenberg.org/ebooks/1533" },
+      { title: "The Mayor of Casterbridge", author: "Thomas Hardy • Novel", url: "https://www.gutenberg.org/ebooks/143" },
+      { title: "The River Between", author: "Ngũgĩ wa Thiong'o • Novel (Study Search)", url: "https://www.google.com/search?q=The+River+Between+Ngugi+wa+Thiongo+summary+text" },
+      { title: "Medea", author: "Euripides • Play (Study Search)", url: "https://www.google.com/search?q=Medea+Euripides+play+text+analysis" },
+      { title: "Every Day is for the Thief", author: "Teju Cole • Novel (Study Search)", url: "https://www.google.com/search?q=Every+Day+is+for+the+Thief+Teju+Cole+summary" },
+      { title: "The Way of the World", author: "William Congreve • Play", url: "https://www.gutenberg.org/ebooks/1294" },
+      { title: "Our Wives Have Gone Mad Again", author: "Tracie Chima Utoh-Ezeajugh • Play (Study Search)", url: "https://www.google.com/search?q=Our+Wives+Have+Gone+Mad+Again+Tracie+Chima+Utoh+Ezeajugh" },
+      { title: "Alaafin Aole Arogangan", author: "S.O. Solanke • Play (Study Search)", url: "https://www.google.com/search?q=Alaafin+Aole+Arogangan+S+O+Solanke" },
+      { title: "Prescribed Poems & Literary Devices", author: "Brutus, Spenser, Echebbi, Donne & Adeoti + Techniques", url: "https://www.google.com/search?q=The+Sun+on+This+Rubble+Amoretti+LXVII+A+Valediction+Forbidding+Mourning+Street+College" }
+    ];
+
+    const PAGE_TITLES = {
+      "entry-gate": "JUPEB Prep Entry",
+      home: "JUPEB Prep Home",
+      account: "Account Details",
+      "about-jupeb": "Learn About JUPEB",
+      generator: "Question Generator",
+      theory: "Theory Strict Examiner",
+      novels: "Novels & Literary Texts",
+      cbt: "Exam Session",
+      confirm: "Submit Confirmation",
+      results: "Results Summary",
+      review: "Review Answers",
+      progress: "My Performance",
+      points: "JUPEB Points Calculator",
+      leaderboard: "Leaderboards",
+      admin: "Admin",
+      profile: "My Profile"
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function hasFirebaseConfigured() {
+      return typeof FIREBASE_DB_URL === "string" &&
+        FIREBASE_DB_URL.trim().startsWith("https://") &&
+        !FIREBASE_DB_URL.includes("YOUR_FIREBASE_DB_URL");
+    }
+
+    function fbUrl(path) {
+      const cleanBase = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
+      const cleanPath = String(path || "").replace(/^\/+/, "");
+      return `${cleanBase}/${cleanPath}.json`;
+    }
+
+    function safeFirebaseKey(rawKey) {
+      return String(rawKey || "student").replace(/[.$#[\]/]/g, "_") || "student";
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function seededShuffle(arr, seedStr) {
+      const copy = [...arr];
+      let s = hashSeed(seedStr);
+      for (let i = copy.length - 1; i > 0; i--) {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let appState = {
+      page: "entry-gate",
+      authenticated: Boolean(loadJson("kp_authenticated", false)),
+      adminUnlocked: false,
+      subscriptionsEnabled: Boolean(loadJson("kp_sub_flag", false)),
+      announcement: loadJson("kp_announcement", ""),
+      accountCreated: Boolean(loadJson("kp_account_created", false)),
+      account: loadJson("kp_account", {
+        fullName: "",
+        dob: "",
+        religion: "",
+        email: "",
+        course: "",
+        university: "",
+        password: ""
+      }),
+      jupebBio: loadJson("kp_jupeb_bio", {
+        name: "",
+        dob: "",
+        religion: "",
+        gender: "",
+        phone: "",
+        combo: "",
+        course: "",
+        university: ""
+      }),
+      usersDirectory: loadJson("kp_users_directory", []),
+      seenQuestionIds: loadJson("kp_seen_question_ids", []),
+      leaderboardFeed: loadJson("kp_leaderboard_feed", { dayKey: getTodayKey(), rows: [] }),
+      tournamentMeta: loadJson("kp_tournament_meta", {
+        key: "TOURNAMENT-1",
+        isOpen: true,
+        activeEmails: []
+      }),
+      tournamentStandings: loadJson("kp_tournament_standings", {}),
+      pendingQueue: loadJson("kp_pending_submission_queue", []),
+      stats: loadJson("kp_stats", {
+        tests: 0,
+        correct: 0,
+        wrong: 0,
+        totalAnswered: 0,
+        weekly: [0, 0, 0, 0, 0, 0, 0]
+      }),
+      bank: loadJson("kp_bank", []),
+      theoryList: [],
+      securityBound: false,
+      exam: {
+        mode: "cbt",
+        tourneyKey: "",
+        slots: [],
+        items: [],
+        chosen: {},
+        idx: 0,
+        seconds: 1800,
+        totalSeconds: 1800,
+        startedAt: 0,
+        timer: null,
+        lastReport: [],
+        lastSubjectAcc: [],
+        lastShareText: ""
+      }
+    };
+
+    function enforceMidnightPracticeReset() {
+      const todayKey = getTodayKey();
+      if (!appState.leaderboardFeed || appState.leaderboardFeed.dayKey !== todayKey) {
+        appState.leaderboardFeed = { dayKey: todayKey, rows: [] };
+        saveJson("kp_leaderboard_feed", appState.leaderboardFeed);
+      }
+    }
+
+    function showNotice(text, kind = "info") {
+      const el = document.getElementById("notice");
+      el.className = `notice show ${kind}`;
+      el.textContent = text;
+    }
+
+    function syncShellChrome() {
+      const authed = Boolean(appState.authenticated);
+      document.getElementById("top-quick-views").style.display = authed ? "flex" : "none";
+      document.getElementById("bottom-nav").style.display = authed ? "flex" : "none";
+      document.getElementById("hdr-home-btn").style.display = authed ? "inline-flex" : "none";
+      document.getElementById("hdr-profile-btn").style.display = authed ? "inline-flex" : "none";
+      document.getElementById("btn-home-sat-preview").style.display =
+        (authed && appState.adminUnlocked) ? "inline-flex" : "none";
+    }
+
+    function renderAnnouncementBanner() {
+      const el = document.getElementById("broadcast-banner");
+      const msg = (appState.announcement || "").trim();
+      if (!msg) {
+        el.className = "broadcast-strip";
+        el.textContent = "";
+        return;
+      }
+      el.className = "broadcast-strip show";
+      el.textContent = `📌 Notice: ${msg}`;
+    }
+
+    function preferredReligiousSubject() {
+      const rel = (appState.account.religion || appState.jupebBio.religion || "").toLowerCase();
+      if (rel.includes("muslim")) return "Islamic Religious Studies (IRS)";
+      if (rel.includes("christ")) return "Christian Religious Studies (CRS)";
+      return "History";
+    }
+
+    function deriveThreeSubjects() {
+      const relSubj = preferredReligiousSubject();
+      const rawCombo = (appState.jupebBio.combo || "").trim();
+      if (rawCombo) {
+        const parts = rawCombo.split(",").map(s => s.trim()).filter(Boolean);
+        const matched = [];
+        for (const p of parts) {
+          const hit = ALL_19_SUBJECTS.find(s => s.toLowerCase().includes(p.toLowerCase()) || p.toLowerCase().includes(s.toLowerCase()));
+          if (hit && !matched.includes(hit)) matched.push(hit);
+          else if (!matched.includes(p)) matched.push(p);
+          if (matched.length === 3) break;
+        }
+        while (matched.length < 3) {
+          const candidate = !matched.includes(relSubj)
+            ? relSubj
+            : ALL_19_SUBJECTS.find(s => !matched.includes(s));
+          if (candidate) matched.push(candidate);
+          else break;
+        }
+        return matched.slice(0, 3);
+      }
+
+      const course = (appState.account.course || appState.jupebBio.course || "").toLowerCase();
+      if (course.includes("law") || course.includes("english") || course.includes("mass") || course.includes("history") || course.includes("theatre")) {
+        return ["Literature in English", "Government", relSubj];
+      }
+      if (course.includes("med") || course.includes("nurs") || course.includes("pharm") || course.includes("biochem") || course.includes("micro") || course.includes("bio")) {
+        return ["Biology", "Chemistry", "Physics"];
+      }
+      if (course.includes("eng") || course.includes("comp") || course.includes("phys") || course.includes("math") || course.includes("arch")) {
+        return ["Mathematics", "Physics", "Chemistry"];
+      }
+      if (course.includes("acct") || course.includes("account") || course.includes("econ") || course.includes("bus") || course.includes("fin") || course.includes("bank")) {
+        return ["Economics", "Accounting", "Business Studies"];
+      }
+      return ["Government", "Economics", relSubj];
+    }
+
+    async function pushUserToFirebase(record) {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        const key = safeFirebaseKey(record.key || record.email || record.name);
+        await fetch(fbUrl(`users/${key}`), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+      } catch (_) {}
+    }
+
+    async function pushScoreToFirebase(entry) {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        await fetch(fbUrl("leaderboard"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        });
+      } catch (_) {}
+    }
+
+    async function pushTournamentMetaToFirebase(metaObj) {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        await fetch(fbUrl("tournamentMeta"), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(metaObj)
+        });
+      } catch (_) {}
+    }
+
+    async function pullTournamentMetaFromFirebase() {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        const res = await fetch(fbUrl("tournamentMeta"));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object" && data.key) {
+          appState.tournamentMeta = {
+            key: data.key,
+            isOpen: data.isOpen !== false,
+            activeEmails: Array.isArray(data.activeEmails) ? data.activeEmails : []
+          };
+          saveJson("kp_tournament_meta", appState.tournamentMeta);
+          renderDailyAndTournamentSpotlights();
+          renderAdminTournamentControls();
+        }
+      } catch (_) {}
+    }
+
+    async function pushTournamentEntryToFirebase(tKey, entry) {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        const k = safeFirebaseKey(entry.userKey || entry.email || entry.name);
+        await fetch(fbUrl(`tournaments/${tKey}/${k}`), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        });
+      } catch (_) {}
+    }
+
+    async function pullAnnouncementFromFirebase() {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        const res = await fetch(fbUrl("announcement"));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.message === "string") {
+          appState.announcement = data.message;
+          saveJson("kp_announcement", appState.announcement);
+          renderAnnouncementBanner();
+        }
+      } catch (_) {}
+    }
+
+    async function pullCloudLeaderboard() {
+      enforceMidnightPracticeReset();
+      if (!hasFirebaseConfigured()) return;
+      try {
+        const res = await fetch(fbUrl("leaderboard"));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+        const todayKey = getTodayKey();
+
+        const cloudEntries = Object.values(data)
+          .filter(item => item && typeof item.name === "string" && typeof item.score === "number" && item.dateKey === todayKey)
+          .map(item => ({
+            name: item.name,
+            score: Math.max(0, Math.min(100, Math.round(item.score))),
+            subject: item.subject || "JUPEB",
+            course: item.course || "",
+            dateKey: item.dateKey,
+            time: item.time || "",
+            ts: item.ts || 0
+          }));
+
+        const merged = [...cloudEntries, ...(appState.leaderboardFeed.rows || [])].filter(r => r.dateKey === todayKey);
+        const seen = new Set();
+        const deduped = [];
+        for (const row of merged) {
+          const sig = `${row.name}|${row.score}|${row.subject}|${row.time}`;
+          if (seen.has(sig)) continue;
+          seen.add(sig);
+          deduped.push(row);
+        }
+
+        deduped.sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
+        appState.leaderboardFeed = { dayKey: todayKey, rows: deduped.slice(0, 60) };
+        saveJson("kp_leaderboard_feed", appState.leaderboardFeed);
+        renderLeaderboard();
+        renderDailyAndTournamentSpotlights();
+      } catch (_) {}
+    }
+
+    async function pullCloudTournament(tKey = appState.tournamentMeta.key) {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        const res = await fetch(fbUrl(`tournaments/${tKey}`));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          const existing = appState.tournamentStandings[tKey] || {};
+          appState.tournamentStandings[tKey] = { ...existing, ...data };
+          saveJson("kp_tournament_standings", appState.tournamentStandings);
+          renderLeaderboard();
+          renderDailyAndTournamentSpotlights();
+          renderAdminTournamentControls();
+        }
+      } catch (_) {}
+    }
+
+    async function pullCloudUsers() {
+      if (!hasFirebaseConfigured()) return;
+      try {
+        const res = await fetch(fbUrl("users"));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+
+        const cloudUsers = Object.values(data).filter(u => u && typeof u === "object" && u.name);
+        const byKey = new Map();
+        for (const u of appState.usersDirectory) {
+          byKey.set(u.key || safeFirebaseKey(u.email || u.name), u);
+        }
+        for (const u of cloudUsers) {
+          const k = u.key || safeFirebaseKey(u.email || u.name);
+          byKey.set(k, { ...byKey.get(k), ...u, key: k });
+        }
+
+        appState.usersDirectory = Array.from(byKey.values());
+        saveJson("kp_users_directory", appState.usersDirectory);
+        renderAdminUsers();
+      } catch (_) {}
+    }
+
+    async function recordUserInDirectory() {
+      const name = (appState.account.fullName || appState.jupebBio.name || "").trim();
+      const email = (appState.account.email || "").trim();
+      if (!name && !email) return;
+
+      const rawId = (email || name).toLowerCase();
+      const record = {
+        key: safeFirebaseKey(rawId),
+        name: name || "Unnamed Student",
+        email: email || "Not provided",
+        dob: appState.account.dob || appState.jupebBio.dob || "Not provided",
+        religion: appState.account.religion || appState.jupebBio.religion || "Not specified",
+        course: appState.account.course || appState.jupebBio.course || "Not specified",
+        university: appState.account.university || appState.jupebBio.university || "Not specified",
+        password: appState.account.password || "",
+        subjects: deriveThreeSubjects(),
+        tests: appState.stats.tests,
+        avgPct: appState.stats.totalAnswered
+          ? Math.round((appState.stats.correct / appState.stats.totalAnswered) * 100)
+          : 0,
+        updatedAt: new Date().toLocaleString()
+      };
+
+      const idx = appState.usersDirectory.findIndex(u => (u.key || safeFirebaseKey(u.email || u.name)) === record.key);
+      if (idx >= 0) appState.usersDirectory[idx] = { ...appState.usersDirectory[idx], ...record };
+      else appState.usersDirectory.unshift(record);
+
+      saveJson("kp_users_directory", appState.usersDirectory);
+      renderAdminUsers();
+      await pushUserToFirebase(record);
+    }
+
+    async function syncLeaderboardEntry(pct, subjectLabel) {
+      enforceMidnightPracticeReset();
+      const displayName = (appState.account.fullName || appState.jupebBio.name || "Student").trim();
+      const todayKey = getTodayKey();
+      const entry = {
+        name: displayName,
+        score: Math.max(0, Math.min(100, Math.round(pct))),
+        subject: subjectLabel,
+        course: appState.account.course || appState.jupebBio.course || "",
+        dateKey: todayKey,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        ts: Date.now()
+      };
+
+      appState.leaderboardFeed.rows.unshift(entry);
+      appState.leaderboardFeed.rows.sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
+      appState.leaderboardFeed.rows = appState.leaderboardFeed.rows.slice(0, 60);
+      saveJson("kp_leaderboard_feed", appState.leaderboardFeed);
+      renderLeaderboard();
+      renderDailyAndTournamentSpotlights();
+
+      await recordUserInDirectory();
+      await pushScoreToFirebase(entry);
+      await pullCloudLeaderboard();
+    }
+
+    function getSortedTournamentStandings(tKey) {
+      const bucket = appState.tournamentStandings[tKey] || {};
+      return Object.values(bucket).sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return (a.finishedAt || a.ts || 9999999999999) - (b.finishedAt || b.ts || 9999999999999);
+      });
+    }
+
+    function maybeShowWinnerPopup(type, key, winnerName, detailText) {
+      const currentName = (appState.account.fullName || appState.jupebBio.name || "").trim().toLowerCase();
+      if (!currentName || currentName !== String(winnerName || "").trim().toLowerCase()) return;
+      const flagKey = `kp_winner_seen_${type}`;
+      const sig = `${key}|${winnerName}|${detailText}`;
+      if (localStorage.getItem(flagKey) === sig) return;
+      localStorage.setItem(flagKey, sig);
+      document.getElementById("winner-modal-title").textContent =
+        type === "daily" ? "🏅 Daily Best Student!" : "🏆 Tournament Leader!";
+      document.getElementById("winner-modal-text").textContent = detailText;
+      document.getElementById("winner-modal").classList.add("open");
+    }
+
+    function renderDailyAndTournamentSpotlights() {
+      enforceMidnightPracticeReset();
+      const todayKey = getTodayKey();
+      const tKey = appState.tournamentMeta.key;
+
+      document.getElementById("daily-best-date").textContent = todayKey;
+      const todayEntries = (appState.leaderboardFeed.rows || [])
+        .filter(e => e.dateKey === todayKey)
+        .sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
+
+      const dailyBody = document.getElementById("daily-best-body");
+      if (todayEntries.length > 0) {
+        const top = todayEntries[0];
+        dailyBody.textContent = `${top.name} — ${top.score}% (${top.subject || "JUPEB"})`;
+        maybeShowWinnerPopup(
+          "daily",
+          todayKey,
+          top.name,
+          `Congratulations ${top.name}! You hold #1 in today's normal practice with ${top.score}%.`
+        );
+      } else {
+        dailyBody.textContent = "No daily practice score posted yet today. Resets every day at 12:00 midnight.";
+      }
+
+      const standingsList = getSortedTournamentStandings(tKey);
+      const champEl = document.getElementById("sat-champion-line");
+      const startBtn = document.getElementById("btn-start-tournament");
+      const badgeEl = document.getElementById("sat-countdown-badge");
+
+      const userKey = safeFirebaseKey((appState.account.email || appState.account.fullName || appState.jupebBio.name || "student").toLowerCase());
+      const bucket = appState.tournamentStandings[tKey] || {};
+      const alreadyDone = Boolean(bucket[userKey]);
+
+      badgeEl.textContent = appState.tournamentMeta.isOpen ? "LIVE / OPEN" : "LOCKED";
+
+      if (standingsList.length > 0) {
+        const champ = standingsList[0];
+        champEl.textContent = `Current Leader (${tKey}): ${champ.name} — ${champ.score}/${champ.total}`;
+        maybeShowWinnerPopup(
+          "tournament",
+          tKey,
+          champ.name,
+          `Congratulations ${champ.name}! Your tournament score (${champ.score}/${champ.total}) leads ${tKey}.`
+        );
+      } else {
+        champEl.textContent = `Current Leader (${tKey}): No tournament score submitted yet.`;
+      }
+
+      if (alreadyDone) {
+        startBtn.disabled = true;
+        startBtn.textContent = "Attempt Recorded (1/1 Used)";
+      } else if (!appState.tournamentMeta.isOpen) {
+        startBtn.disabled = true;
+        startBtn.textContent = "Tournament Locked";
+      } else {
+        startBtn.disabled = false;
+        startBtn.textContent = "Enter 3-Slot Tournament";
+      }
+      syncShellChrome();
+    }
+
+    function renderLeaderboard() {
+      enforceMidnightPracticeReset();
+      const wrap = document.getElementById("leaderboard-list");
+      const todayRows = appState.leaderboardFeed.rows || [];
+
+      if (!todayRows.length) {
+        wrap.innerHTML = `<div class="info-text" style="color:var(--text-muted); text-align:center;">Practice leaderboard is empty for today (${appState.leaderboardFeed.dayKey}).</div>`;
+      } else {
+        wrap.innerHTML = todayRows.map((row, idx) => `
+          <div class="lb-item">
+            <div>
+              <b>#${idx + 1} ${row.name}</b>
+              <div style="font-size:11px; color:var(--text-muted);">${row.subject || "JUPEB"}${row.course ? ` • ${row.course}` : ""}</div>
+            </div>
+            <div style="text-align:right;">
+              <b style="color:var(--blue-primary); font-size:14px;">${row.score}%</b>
+              <div style="font-size:10px; color:var(--text-muted);">${row.time || ""}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const tKey = appState.tournamentMeta.key;
+      const tWrap = document.getElementById("tournament-leaderboard-list");
+      const rows = getSortedTournamentStandings(tKey);
+
+      if (!rows.length) {
+        tWrap.innerHTML = `<div class="info-text" style="color:var(--text-muted);">No tournament submissions in ${tKey} yet. Scores post immediately upon submission.</div>`;
+      } else {
+        tWrap.innerHTML = rows.map((row, idx) => `
+          <div class="lb-item">
+            <div>
+              <b>#${idx + 1} ${row.name}</b>
+              <div style="font-size:11px; color:var(--text-muted);">${(row.slots || []).join(" • ")}</div>
+            </div>
+            <div style="text-align:right;">
+              <b style="color:var(--blue-dark); font-size:14px;">${row.score}/${row.total}</b>
+              <div style="font-size:10px; color:var(--text-muted);">${row.finishedLabel || ""}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderAdminTournamentControls() {
+      const tKey = appState.tournamentMeta.key;
+      const bucket = appState.tournamentStandings[tKey] || {};
+      const allSubs = Object.values(bucket);
+      const activeCount = (appState.tournamentMeta.activeEmails || []).length;
+
+      document.getElementById("adm-tourney-status").textContent =
+        `Cycle: ${tKey} | Status: ${appState.tournamentMeta.isOpen ? "OPEN" : "LOCKED"} | Completed Submissions: ${allSubs.length} | Active In-Flight: ${activeCount} | Queued Offline: ${appState.pendingQueue.length}`;
+    }
+
+    function renderAdminUsers() {
+      document.getElementById("adm-user-count").textContent = appState.usersDirectory.length;
+      const wrap = document.getElementById("admin-users-list");
+      if (!appState.usersDirectory.length) {
+        wrap.innerHTML = `<div class="info-text" style="color:var(--text-muted);">No user profiles saved yet.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = appState.usersDirectory.map(u => `
+        <div class="user-record">
+          <div><b>${u.name}</b> • <span style="color:var(--blue-dark); font-weight:700;">${u.religion || "Not specified"}</span></div>
+          <div style="color:var(--text-muted); margin-top:2px;">Email: ${u.email || "Not provided"} • DOB: ${u.dob || "Not provided"}</div>
+          <div style="margin-top:2px;">Course: <b>${u.course || "Not specified"}</b> • Uni: <b>${u.university || "Not specified"}</b></div>
+          <div style="color:var(--text-muted); margin-top:2px;">3 Subjects: ${(u.subjects || []).join(", ")}</div>
+          <div style="margin-top:2px;">Tests: <b>${u.tests ?? 0}</b> • Avg: <b>${u.avgPct ?? 0}%</b> • Updated: ${u.updatedAt || ""}</div>
+        </div>
+      `).join("");
+    }
+
+    function openPage(pageKey) {
+      if (!appState.authenticated && pageKey !== "entry-gate") {
+        pageKey = "entry-gate";
+      }
+      if (!PAGE_TITLES[pageKey]) return;
+      appState.page = pageKey;
+      try { window.location.hash = pageKey; } catch (_) {}
+
+      document.querySelectorAll(".page").forEach(p => {
+        p.classList.toggle("active", p.id === `page-${pageKey}`);
+      });
+      document.querySelectorAll(".qview-chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.page === pageKey);
+      });
+      document.getElementById("screen-title").textContent = PAGE_TITLES[pageKey];
+
+      const bottomKey = ["home", "generator", "theory", "leaderboard", "admin"].includes(pageKey)
+        ? pageKey
+        : "home";
+
+      document.querySelectorAll(".bottom-nav .bnav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === bottomKey);
+      });
+
+      if (pageKey === "confirm") {
+        const answered = Object.keys(appState.exam.chosen).length;
+        const total = appState.exam.items.length;
+        document.getElementById("confirm-summary").textContent =
+          `You have answered ${answered} out of ${total} questions. Are you sure you want to submit?`;
+      }
+      if (pageKey === "progress") renderProgress();
+      if (pageKey === "leaderboard") {
+        renderLeaderboard();
+        pullCloudLeaderboard();
+        pullTournamentMetaFromFirebase().then(() => pullCloudTournament());
+      }
+      if (pageKey === "admin") {
+        syncAdminGateView();
+        if (appState.adminUnlocked) {
+          pullTournamentMetaFromFirebase().then(() => pullCloudTournament());
+          pullCloudUsers();
+        }
+      }
+      syncShellChrome();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncAdminGateView() {
+      document.getElementById("admin-lock-box").style.display = appState.adminUnlocked ? "none" : "block";
+      document.getElementById("admin-unlocked-box").style.display = appState.adminUnlocked ? "block" : "none";
+      if (appState.adminUnlocked) {
+        document.getElementById("adm-announcement-input").value = appState.announcement || "";
+        document.getElementById("adm-sub-flag").value = String(Boolean(appState.subscriptionsEnabled));
+        renderAdminTournamentControls();
+        renderAdminUsers();
+      }
+      syncShellChrome();
+    }
+
+    function renderSubjectPills(containerId, threeSubjects) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = threeSubjects.map((s, idx) =>
+        `<span class="subj-pill ${idx === 0 ? "active-pick" : ""}">Subject ${idx + 1}: ${s}</span>`
+      ).join("");
+    }
+
+    function syncProfileAndStats() {
+      const three = deriveThreeSubjects();
+      const displayName = (appState.account.fullName || appState.jupebBio.name || "Student").trim();
+      const firstName = displayName.split(" ")[0] || "Student";
+      const emailText = appState.account.email || "No email saved yet";
+      const course = appState.account.course || appState.jupebBio.course || "";
+      const uni = appState.account.university || appState.jupebBio.university || "";
+      const dob = appState.account.dob || appState.jupebBio.dob || "";
+      const rel = appState.account.religion || appState.jupebBio.religion || "";
+
+      document.getElementById("dash-user").textContent = firstName;
+      document.getElementById("dash-sub").textContent =
+        course || uni
+          ? `${course || "Course not set"} • ${uni || "University not set"}`
+          : "Keep pushing towards excellence.";
+
+      renderSubjectPills("dash-three-subjects", three);
+      renderSubjectPills("gen-selected-three", three);
+      renderSubjectPills("prof-three-subjects", three);
+
+      document.getElementById("prof-name").textContent = displayName;
+      document.getElementById("prof-email").textContent = emailText;
+      document.getElementById("prof-meta").textContent = [
+        rel ? `Faith: ${rel}` : "",
+        dob ? `DOB: ${dob}` : "",
+        course ? `Course: ${course}` : "",
+        uni ? `University: ${uni}` : ""
+      ].filter(Boolean).join(" | ");
+
+      const avg = appState.stats.totalAnswered
+        ? Math.round((appState.stats.correct / appState.stats.totalAnswered) * 100)
+        : 0;
+
+      document.getElementById("stat-q-count").textContent = appState.bank.length;
+      document.getElementById("stat-t-count").textContent = appState.stats.tests;
+      document.getElementById("stat-avg").textContent = `${avg}%`;
+
+      const ordered = [...three, ...ALL_19_SUBJECTS.filter(s => !three.includes(s))];
+      const opts = ordered.map(s => `<option value="${s}">${s}</option>`).join("");
+      document.getElementById("gen-subject").innerHTML = opts;
+      document.getElementById("th-subject").innerHTML = opts;
+      document.getElementById("adm-subject").innerHTML = opts;
+
+      ["sat-slot-1", "sat-slot-2", "sat-slot-3"].forEach((id, idx) => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          sel.innerHTML = opts;
+          sel.selectedIndex = idx % ordered.length;
+        }
+      });
+
+      renderDailyAndTournamentSpotlights();
+    }
+
+    function populateForms() {
+      document.getElementById("acc-fullname").value = appState.account.fullName || "";
+      document.getElementById("acc-dob").value = appState.account.dob || "";
+      document.getElementById("acc-religion").value = appState.account.religion || "";
+      document.getElementById("acc-email").value = appState.account.email || "";
+      document.getElementById("acc-course").value = appState.account.course || "";
+      document.getElementById("acc-university").value = appState.account.university || "";
+      document.getElementById("acc-password").value = appState.account.password || "";
+
+      document.getElementById("j-name").value = appState.jupebBio.name || "";
+      document.getElementById("j-dob").value = appState.jupebBio.dob || "";
+      document.getElementById("j-religion").value = appState.jupebBio.religion || "";
+      document.getElementById("j-gender").value = appState.jupebBio.gender || "";
+      document.getElementById("j-phone").value = appState.jupebBio.phone || "";
+      document.getElementById("j-course").value = appState.jupebBio.course || "";
+      document.getElementById("j-uni").value = appState.jupebBio.university || "";
+      document.getElementById("j-combo").value = appState.jupebBio.combo || "";
+    }
+
+    function renderNovelsList() {
+      document.getElementById("novels-list").innerHTML = NOVEL_ITEMS.map(item => `
+        <div class="user-record">
+          <div style="font-size:13px; font-weight:800;">${item.title}</div>
+          <div style="color:var(--text-muted); margin:2px 0 8px;">${item.author}</div>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Open Text / Study Guide →</a>
+        </div>
+      `).join("");
+    }
+
+    function getQuestionUniqueKey(q) {
+      return `${(q.subject || "").trim().toLowerCase()}||${(q.question || "").trim().toLowerCase()}`;
+    }
+
+    function filterOnceInLifetime(items, subjectName) {
+      const seen = new Set(appState.seenQuestionIds || []);
+      const fresh = [];
+      for (const q of items) {
+        const k = getQuestionUniqueKey({ ...q, subject: q.subject || subjectName });
+        if (!q.question || seen.has(k)) continue;
+        seen.add(k);
+        fresh.push({ ...q, subject: q.subject || subjectName, qKey: k });
+      }
+      appState.seenQuestionIds = Array.from(seen);
+      saveJson("kp_seen_question_ids", appState.seenQuestionIds);
+      return fresh;
+    }
+
+    function appendUniqueQuestions(newItems, subjectName) {
+      const existingKeys = new Set(appState.bank.map(q => getQuestionUniqueKey(q)));
+      let addedCount = 0;
+      const merged = [...appState.bank];
+
+      newItems.forEach(item => {
+        const subj = item.subject || subjectName;
+        const key = getQuestionUniqueKey({ ...item, subject: subj });
+        if (!item.question || existingKeys.has(key)) return;
+        existingKeys.add(key);
+        merged.unshift({
+          subject: subj,
+          question: item.question.trim(),
+          options: item.options.map(o => String(o).trim()),
+          answer: item.answer,
+          explanation: item.explanation || `Correct option: ${item.options[item.answer] || ""}.`
+        });
+        addedCount++;
+      });
+
+      appState.bank = merged;
+      saveJson("kp_bank", appState.bank);
+      syncProfileAndStats();
+      return addedCount;
+    }
+
+    async function requestExamData(systemMsg, userMsg) {
+      const res = await fetch(GROQ_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${GROQ_SECRET}`
+        },
+        body: JSON.stringify({
+          model: GROQ_MODEL_NAME,
+          temperature: 0.72,
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: systemMsg },
+            { role: "user", content: userMsg }
+          ]
+        })
+      });
+      if (!res.ok) throw new Error(`Unable to load right now (${res.status}).`);
+      const payload = await res.json();
+      return JSON.parse(payload.choices?.[0]?.message?.content || "{}");
+    }
+
+    function buildSubjectPromptScope(subject) {
+      if (subject === "Literature in English") {
+        return `JUPEB 200-Level Direct Entry standard objective questions for Literature in English ONLY: balance prescribed texts (${LITERATURE_WORKS_SUMMARY.join("; ")}) with literary techniques, literary devices (irony, satire, foreshadowing, symbolism, motif, foil, enjambment, dramatic monologue), and general literary theory/analysis. 4 clear options, one unambiguous answer, concise 1-line explanation.`;
+      }
+      return `JUPEB 200-Level Direct Entry standard objective questions for ${subject}. Frame analytical, conceptual, and application questions matching official JUPEB objective exam difficulty with 4 clear options, one unambiguous answer, and concise 1-line explanations.`;
+    }
+
+    function buildFallbackSubjectQuestions(subject, count, seedPrefix) {
+      const seen = new Set(appState.seenQuestionIds || []);
+      const pool = appState.bank.filter(q => q.subject === subject && !seen.has(getQuestionUniqueKey(q)));
+      const source = pool.length ? pool : [
+        {
+          subject,
+          question: `In a JUPEB assessment on ${subject}, which analytical approach best establishes a valid conclusion from evidence?`,
+          options: [
+            `Evaluating core principles systematically against the given scenario`,
+            `Relying on unverified assumptions without conceptual link`,
+            `Selecting an option based on length rather than accuracy`,
+            `Applying rules from an unrelated academic discipline`
+          ],
+          answer: 0,
+          explanation: `JUPEB objective items in ${subject} test accurate application of syllabus principles to scenarios.`
+        }
+      ];
+      const ordered = seededShuffle(source, `${seedPrefix}:${subject}:${Date.now()}`);
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const base = ordered[i % ordered.length];
+        out.push({
+          subject,
+          question: base.question,
+          options: [...base.options],
+          answer: base.answer,
+          explanation: base.explanation || `Key JUPEB concept in ${subject}.`
+        });
+      }
+      return filterOnceInLifetime(out, subject);
+    }
+
+    async function buildThreeSlotTournamentQuestions(tKey, slots) {
+      const splits = [17, 17, 16];
+      let combined = [];
+
+      for (let i = 0; i < slots.length; i++) {
+        const subj = slots[i];
+        const cnt = splits[i];
+        try {
+          const scope = buildSubjectPromptScope(subj);
+          const data = await requestExamData(
+            `Create JUPEB objective multiple choice questions following this scope: ${scope}. Include a concise 1-line explanation for each. Return ONLY JSON:
+{"questions":[{"subject":"string","question":"string","options":["A","B","C","D"],"answer":0,"explanation":"1-line explanation"}]}`,
+            `Subject: ${subj}, Count: ${cnt}, TournamentCycle: ${tKey}, Slot: ${i + 1}, AvoidIdsOrTopics: ${(appState.seenQuestionIds || []).slice(-25).join(",")}.`
+          );
+          const clean = (data.questions || []).filter(q =>
+            q && typeof q.question === "string" && Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3
+          );
+          const uniqueClean = filterOnceInLifetime(clean, subj).slice(0, cnt);
+          const filled = uniqueClean.length === cnt
+            ? uniqueClean
+            : [...uniqueClean, ...buildFallbackSubjectQuestions(subj, cnt - uniqueClean.length, `t-${tKey}-${i}`)];
+          combined = combined.concat(filled.map(q => ({ ...q, subject: subj })));
+        } catch (_) {
+          combined = combined.concat(buildFallbackSubjectQuestions(subj, cnt, `t-${tKey}-${i}`));
+        }
+      }
+
+      return seededShuffle(combined, `TOURN-${tKey}-${slots.join("|")}`).slice(0, 50);
+    }
+
+    async function loadTournamentPreviewInAdmin() {
+      const tKey = appState.tournamentMeta.key;
+      const slots = deriveThreeSubjects();
+      const box = document.getElementById("sat-preview-list");
+      const btn = document.getElementById("btn-load-sat-preview");
+      btn.disabled = true;
+      btn.textContent = "Loading...";
+      box.innerHTML = `<div class="info-text">Loading 50 questions for ${tKey} (${slots.join(", ")})...</div>`;
+
+      try {
+        const qList = await buildThreeSlotTournamentQuestions(tKey, slots);
+        const letters = ["A", "B", "C", "D"];
+        box.innerHTML = qList.map((q, idx) => `
+          <div class="user-record" style="background:#ffffff;">
+            <div><b>Q${idx + 1}.</b> <span style="color:var(--blue-primary); font-weight:800;">[${q.subject}]</span> ${q.question}</div>
+            <div style="color:var(--green); font-weight:700; margin-top:4px;">Answer: ${letters[q.answer]}. ${q.options[q.answer]}</div>
+            <div style="color:var(--text-muted); margin-top:2px;">${q.explanation || ""}</div>
+          </div>
+        `).join("");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Reload Questions";
+      }
+    }
+
+    async function runObjectiveGenerator() {
+      const subject = document.getElementById("gen-subject").value;
+      const level = document.getElementById("gen-level").value;
+      const count = parseInt(document.getElementById("gen-count").value, 10) || 20;
+
+      const btn = document.getElementById("btn-generate");
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+      showNotice(`Generating ${count} once-in-a-lifetime ${subject} JUPEB questions...`, "info");
+
+      try {
+        const batchSize = Math.min(count, 25);
+        const batches = Math.ceil(count / batchSize);
+        let collected = [];
+
+        for (let b = 0; b < batches; b++) {
+          const needed = Math.min(batchSize, count - collected.length);
+          const scope = buildSubjectPromptScope(subject);
+          const data = await requestExamData(
+            `Create JUPEB objective multiple choice questions following this scope: ${scope}. Include a concise 1-line explanation for each. Return ONLY JSON:
+{"questions":[{"subject":"string","question":"string","options":["A","B","C","D"],"answer":0,"explanation":"1-line explanation"}]}`,
+            `Subject: ${subject}, Difficulty: ${level}, Count: ${needed}, Batch: ${b + 1}, Seed: ${Date.now()}-${b}.`
+          );
+          const clean = (data.questions || []).filter(q =>
+            q && typeof q.question === "string" && Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3
+          );
+          collected = collected.concat(filterOnceInLifetime(clean, subject));
+        }
+
+        const finalPool = collected.slice(0, count);
+        if (!finalPool.length) {
+          return showNotice(`No unseen questions available right now for ${subject}.`, "err");
+        }
+        appendUniqueQuestions(finalPool, subject);
+        showNotice(`Loaded ${finalPool.length} new once-in-a-lifetime questions in ${subject}.`, "ok");
+        startExamWithPool(finalPool, subject, "cbt", "");
+      } catch (err) {
+        const fallbackPool = buildFallbackSubjectQuestions(subject, count, `cbt-${Date.now()}`);
+        if (!fallbackPool.length) {
+          return showNotice(`All available questions for ${subject} have already been shown to you once.`, "err");
+        }
+        showNotice(`Using saved unseen questions for ${subject}.`, "info");
+        startExamWithPool(fallbackPool, subject, "cbt", "");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate & Save Questions";
+      }
+    }
+
+    async function openTournamentSubjectModal() {
+      await pullTournamentMetaFromFirebase();
+      const tKey = appState.tournamentMeta.key;
+      const userKey = safeFirebaseKey((appState.account.email || appState.account.fullName || appState.jupebBio.name || "student").toLowerCase());
+      await pullCloudTournament(tKey);
+      const bucket = appState.tournamentStandings[tKey] || {};
+
+      if (bucket[userKey]) {
+        return showNotice("You have already completed your single attempt for this tournament cycle.", "err");
+      }
+      if (!appState.tournamentMeta.isOpen) {
+        return showNotice("This tournament is currently locked by Admin.", "err");
+      }
+
+      const draft = loadJson(`kp_tourney_draft_${tKey}`, null);
+      if (draft && draft.userKey === userKey && Array.isArray(draft.items) && draft.items.length === 50) {
+        const elapsed = Math.max(0, Math.floor((Date.now() - (draft.startedAt || Date.now())) / 1000));
+        const rem = Math.max(0, (draft.totalSeconds || 3000) - elapsed);
+        clearInterval(appState.exam.timer);
+        appState.exam = { ...draft, seconds: rem, timer: null };
+        renderExamQuestion();
+        renderExamClock();
+        openPage("cbt");
+        startExamTimer();
+        showNotice("Resumed your active 3-Slot Tournament session.", "info");
+        return;
+      }
+
+      document.getElementById("sat-subject-modal").classList.add("open");
+    }
+
+    async function startThreeSlotTournament(slots) {
+      const s1 = slots[0], s2 = slots[1], s3 = slots[2];
+      if (new Set([s1, s2, s3]).size < 3) {
+        return showNotice("Select 3 distinct subjects across Slot 1, Slot 2, and Slot 3.", "err");
+      }
+
+      await pullTournamentMetaFromFirebase();
+      if (!appState.tournamentMeta.isOpen) {
+        document.getElementById("sat-subject-modal").classList.remove("open");
+        return showNotice("Tournament is currently locked.", "err");
+      }
+
+      document.getElementById("sat-subject-modal").classList.remove("open");
+      const tKey = appState.tournamentMeta.key;
+      const userKey = safeFirebaseKey((appState.account.email || appState.account.fullName || appState.jupebBio.name || "student").toLowerCase());
+
+      const btn = document.getElementById("btn-start-tournament");
+      btn.disabled = true;
+      btn.textContent = "Preparing 50 Questions...";
+      showNotice(`Preparing 3-Slot Tournament (${s1}, ${s2}, ${s3})...`, "info");
+
+      const q50 = await buildThreeSlotTournamentQuestions(tKey, [s1, s2, s3]);
+      appendUniqueQuestions(q50, s1);
+
+      const emailKey = (appState.account.email || userKey).toLowerCase();
+      if (!appState.tournamentMeta.activeEmails.includes(emailKey)) {
+        appState.tournamentMeta.activeEmails.push(emailKey);
+        saveJson("kp_tournament_meta", appState.tournamentMeta);
+        await pushTournamentMetaToFirebase(appState.tournamentMeta);
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Enter 3-Slot Tournament";
+      startExamWithPool(q50, `3-Slot Tournament (${s1} / ${s2} / ${s3})`, "tournament", tKey, [s1, s2, s3]);
+    }
+
+    async function runTheoryGenerator() {
+      const subject = document.getElementById("th-subject").value;
+      const count = parseInt(document.getElementById("th-count").value, 10) || 1;
+      const btn = document.getElementById("btn-gen-theory");
+      btn.disabled = true;
+      btn.textContent = "Loading Theory...";
+      showNotice(`Preparing ${count} ${subject} theory question(s)...`, "info");
+
+      try {
+        const scope = buildSubjectPromptScope(subject);
+        const data = await requestExamData(
+          `Create JUPEB theory questions following this scope: ${scope}. Return ONLY JSON:
+{"theory":[{"subject":"string","question":"string","marks":15,"marking_scheme":["point"],"model_answer":"string"}]}`,
+          `Subject: ${subject}, Count: ${count}.`
+        );
+        appState.theoryList = data.theory || [];
+        renderTheoryCards();
+        showNotice("Theory question ready. Write your answer and tap Strict Examiner Grade.", "ok");
+      } catch (err) {
+        showNotice(err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Get Theory Questions";
+      }
+    }
+
+    function renderTheoryCards() {
+      document.getElementById("theory-output").innerHTML = appState.theoryList.map((t, i) => `
+        <div class="white-card">
+          <div style="font-size:11px; font-weight:800; color:var(--blue-primary);">${t.subject || "THEORY"} • Q${i + 1} • ${t.marks || 15} MARKS • STRICT EXAMINER</div>
+          <div class="q-prompt" style="margin-top:6px;">${t.question}</div>
+          <textarea id="th-box-${i}" rows="4" placeholder="Write a rigorous, well-supported theory answer..."></textarea>
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="btn btn-primary theory-check-btn" data-index="${i}">Strict Examiner Grade</button>
+            <button type="button" class="btn btn-light theory-guide-btn" data-index="${i}">Marking Guide</button>
+          </div>
+          <div id="th-res-${i}" style="display:none; margin-top:10px; font-size:12px; background:var(--bg-soft); padding:10px; border-radius:10px;"></div>
+          <div id="th-guide-${i}" style="display:none; margin-top:10px; font-size:12px; background:var(--gold-soft); padding:10px; border-radius:10px;">
+            <b>Key Points:</b> ${(t.marking_scheme || []).join(" • ")}<br/>
+            <span style="display:block; margin-top:4px;">${t.model_answer || ""}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function scoreTheoryAnswer(i) {
+      const t = appState.theoryList[i];
+      const ans = document.getElementById(`th-box-${i}`).value.trim();
+      if (!ans) return showNotice("Write your answer before submitting to the strict examiner.", "err");
+
+      const box = document.getElementById(`th-res-${i}`);
+      box.style.display = "block";
+      box.textContent = "Strict examiner grading in progress...";
+
+      try {
+        const res = await requestExamData(
+          `Act as a strict, unsparing JUPEB senior examiner. Do NOT praise or encourage weak, vague, or incomplete answers. Deduct marks rigorously for missing syllabus concepts, generalizations without proof, or thin analysis. Return ONLY JSON:
+{"score":6,"deficiencies":"string","deduction_reasons":"string","examiner_verdict":"string"}`,
+          `Question (${t.marks || 15} marks): ${t.question}\nMarking Scheme: ${(t.marking_scheme || []).join("; ")}\nStudent Answer: ${ans}`
+        );
+        box.innerHTML = `
+          <div style="font-size:14px; font-weight:900; color:var(--red);">Strict Examiner Score: ${res.score ?? "-"} / ${t.marks || 15}</div>
+          <div style="margin-top:4px;"><b>Where Marks Were Lost:</b> ${res.deduction_reasons || ""}</div>
+          <div style="margin-top:4px;"><b>Deficiencies:</b> ${res.deficiencies || ""}</div>
+          <div style="margin-top:4px;"><b>Examiner Verdict:</b> ${res.examiner_verdict || ""}</div>
+        `;
+      } catch (err) {
+        box.textContent = err.message;
+      }
+    }
+
+    function persistTournamentDraftIfNeeded() {
+      if (appState.exam.mode === "tournament" && appState.exam.tourneyKey && appState.exam.items.length) {
+        saveJson(`kp_tourney_draft_${appState.exam.tourneyKey}`, {
+          mode: "tournament",
+          tourneyKey: appState.exam.tourneyKey,
+          userKey: appState.exam.userKey,
+          slots: appState.exam.slots,
+          label: appState.exam.label,
+          items: appState.exam.items,
+          chosen: appState.exam.chosen,
+          idx: appState.exam.idx,
+          totalSeconds: appState.exam.totalSeconds,
+          startedAt: appState.exam.startedAt
+        });
+      }
+    }
+
+    function startExamTimer() {
+      clearInterval(appState.exam.timer);
+      appState.exam.timer = setInterval(() => {
+        if (!appState.exam.items.length) {
+          clearInterval(appState.exam.timer);
+          return;
+        }
+        appState.exam.seconds -= 1;
+        renderExamClock();
+        if (appState.exam.seconds <= 0) {
+          clearInterval(appState.exam.timer);
+          finalizeExam("Time ran out — auto-submitted.");
+        }
+      }, 1000);
+    }
+
+    function startExamWithPool(pool, label, mode = "cbt", tourneyKey = "", slots = []) {
+      const maxAllowed = mode === "tournament" ? 50 : 100;
+      const items = (pool || []).slice(0, maxAllowed);
+      if (!items.length) return;
+      clearInterval(appState.exam.timer);
+
+      const totalSec = mode === "tournament" ? 50 * 60 : Math.max(600, items.length * 75);
+      const userKey = safeFirebaseKey((appState.account.email || appState.account.fullName || appState.jupebBio.name || "student").toLowerCase());
+
+      appState.exam = {
+        mode,
+        tourneyKey,
+        slots,
+        userKey,
+        items,
+        label: label || "JUPEB Session",
+        chosen: {},
+        idx: 0,
+        seconds: totalSec,
+        totalSeconds: totalSec,
+        startedAt: Date.now(),
+        timer: null,
+        lastReport: [],
+        lastSubjectAcc: [],
+        lastShareText: ""
+      };
+
+      persistTournamentDraftIfNeeded();
+      document.body.classList.add("exam-lock-active");
+      bindExamGuards();
+      renderExamQuestion();
+      renderExamClock();
+      openPage("cbt");
+      showNotice(`Started: ${appState.exam.label} (${items.length} questions)`, "info");
+      startExamTimer();
+    }
+
+    function renderExamClock() {
+      const s = Math.max(0, appState.exam.seconds);
+      document.getElementById("cbt-clock").textContent =
+        `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      document.getElementById("cbt-timer-pill").classList.toggle("urgent", s <= 60);
+    }
+
+    function renderExamQuestion() {
+      const { items, chosen, idx, mode, label } = appState.exam;
+      const q = items[idx];
+      if (!q) return;
+      document.getElementById("cbt-counter").textContent = `${idx + 1} / ${items.length}`;
+      document.getElementById("cbt-mode-label").textContent =
+        mode === "tournament" ? `${label} • ${q.subject || ""}` : `${label} • ${q.subject || ""}`;
+      document.getElementById("cbt-q-text").textContent = q.question;
+
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("cbt-options").innerHTML = q.options.map((op, i) => `
+        <button type="button" class="opt-card ${chosen[idx] === i ? "selected" : ""}" data-opt="${i}">
+          <span class="opt-badge">${letters[i]}</span>
+          <span>${op}</span>
+        </button>
+      `).join("");
+    }
+
+    function stepQuestion(delta) {
+      const next = appState.exam.idx + delta;
+      if (next >= 0 && next < appState.exam.items.length) {
+        appState.exam.idx = next;
+        persistTournamentDraftIfNeeded();
+        renderExamQuestion();
+      }
+    }
+
+    async function recordTournamentSubmissionImmediate(tKey, entry) {
+      appState.tournamentStandings[tKey] = appState.tournamentStandings[tKey] || {};
+      appState.tournamentStandings[tKey][entry.userKey] = entry;
+      appState.tournamentMeta.activeEmails = (appState.tournamentMeta.activeEmails || []).filter(
+        em => em !== (appState.account.email || entry.userKey).toLowerCase()
+      );
+
+      saveJson("kp_tournament_standings", appState.tournamentStandings);
+      saveJson("kp_tournament_meta", appState.tournamentMeta);
+      renderAdminTournamentControls();
+      renderLeaderboard();
+      renderDailyAndTournamentSpotlights();
+
+      if (navigator.onLine === false) {
+        appState.pendingQueue.push({ tKey, entry });
+        saveJson("kp_pending_submission_queue", appState.pendingQueue);
+        return;
+      }
+
+      await pushTournamentMetaToFirebase(appState.tournamentMeta);
+      await pushTournamentEntryToFirebase(tKey, entry);
+      await pullCloudTournament(tKey);
+    }
+
+    async function flushPendingQueue() {
+      if (!appState.pendingQueue.length || navigator.onLine === false) return;
+      const remaining = [];
+      for (const item of appState.pendingQueue) {
+        try {
+          await pushTournamentEntryToFirebase(item.tKey, item.entry);
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+      appState.pendingQueue = remaining;
+      saveJson("kp_pending_submission_queue", appState.pendingQueue);
+      renderAdminTournamentControls();
+    }
+
+    async function finalizeExam(endReason = "Submitted normally.") {
+      clearInterval(appState.exam.timer);
+      unbindExamGuards();
+      document.body.classList.remove("exam-lock-active");
+
+      const { items, chosen, label, mode, tourneyKey, slots, startedAt, totalSeconds } = appState.exam;
+      if (!items.length) return;
+
+      if (mode === "tournament" && tourneyKey) {
+        try { localStorage.removeItem(`kp_tourney_draft_${tourneyKey}`); } catch (_) {}
+      }
+
+      let correct = 0;
+      let wrong = 0;
+      let unans = 0;
+      const subjMap = {};
+
+      appState.exam.lastReport = items.map((q, i) => {
+        const pick = chosen[i];
+        const sName = q.subject || label || "JUPEB";
+        if (!subjMap[sName]) subjMap[sName] = { subject: sName, correct: 0, total: 0 };
+        subjMap[sName].total += 1;
+
+        let status = "unans";
+        if (pick === undefined) {
+          unans++;
+        } else if (pick === q.answer) {
+          correct++;
+          subjMap[sName].correct += 1;
+          status = "ok";
+        } else {
+          wrong++;
+          status = "bad";
+        }
+        return { q, pick, status };
+      });
+
+      const pct = items.length ? Math.round((correct / items.length) * 100) : 0;
+      const finishedAt = Date.now();
+      const elapsedSec = Math.max(1, Math.min(totalSeconds || 3000, Math.round((finishedAt - (startedAt || finishedAt)) / 1000)));
+      const subjectAcc = Object.values(subjMap).sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
+      appState.exam.lastSubjectAcc = subjectAcc;
+      appState.exam.items = [];
+
+      const studentName = (appState.account.fullName || appState.jupebBio.name || "Student").trim();
+      const uKey = safeFirebaseKey((appState.account.email || studentName).toLowerCase());
+
+      document.getElementById("res-end-reason").textContent = endReason;
+      document.getElementById("res-score").textContent = `${correct} / ${items.length}`;
+      document.getElementById("res-pct").textContent = `${pct}% Score`;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unans").textContent = unans;
+
+      document.getElementById("res-subject-accuracy").innerHTML = subjectAcc.map(s => {
+        const p = Math.round((s.correct / s.total) * 100);
+        return `
+          <div class="acc-row">
+            <span>${s.subject}</span>
+            <span style="color:${p < 50 ? "var(--red)" : "var(--green)"};">${s.correct}/${s.total} (${p}%)</span>
+          </div>
+        `;
+      }).join("");
+
+      const shareMsg = `JUPEB PREP (${label}): ${studentName} scored ${correct}/${items.length} (${pct}%) in ${elapsedSec}s! Practice here: ${APP_LIVE_URL} — Created by ${CREATOR_NAME}`;
+      appState.exam.lastShareText = shareMsg;
+      document.getElementById("res-share-preview").textContent = shareMsg;
+      document.getElementById("res-whatsapp-btn").href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+
+      appState.stats.tests += 1;
+      appState.stats.correct += correct;
+      appState.stats.wrong += wrong;
+      appState.stats.totalAnswered += items.length;
+      appState.stats.weekly.push(pct);
+      if (appState.stats.weekly.length > 7) appState.stats.weekly.shift();
+      saveJson("kp_stats", appState.stats);
+
+      if (mode === "tournament" && tourneyKey) {
+        document.getElementById("res-board-note").textContent = "Tournament score posted immediately to the Tournament Leaderboard.";
+        await recordTournamentSubmissionImmediate(tourneyKey, {
+          userKey: uKey,
+          email: (appState.account.email || "").toLowerCase(),
+          name: studentName,
+          slots,
+          score: correct,
+          total: items.length,
+          durationSec: elapsedSec,
+          finishedAt,
+          finishedLabel: new Date(finishedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          ts: finishedAt
+        });
+        await recordUserInDirectory();
+      } else {
+        document.getElementById("res-board-note").textContent = "Score and name uploaded to today's practice leaderboard.";
+        await syncLeaderboardEntry(pct, label);
+      }
+
+      syncProfileAndStats();
+      renderReviewList();
+      openPage("results");
+    }
+
+    function onVisibilityCut() {
+      if (document.hidden && appState.exam.items.length > 0 && appState.page === "cbt") {
+        finalizeExam("Test cut immediately because you minimized or switched tabs.");
+      }
+    }
+
+    function onBlurCut() {
+      if (appState.exam.items.length > 0 && appState.page === "cbt") {
+        setTimeout(() => {
+          if (appState.exam.items.length > 0 && appState.page === "cbt" && (document.hidden || !document.hasFocus())) {
+            finalizeExam("Test cut immediately because you left the exam screen.");
+          }
+        }, 180);
+      }
+    }
+
+    function onProtectedEvent(e) {
+      if (appState.exam.items.length > 0 && appState.page === "cbt") {
+        e.preventDefault();
+      }
+    }
+
+    function onProtectedKey(e) {
+      if (!appState.exam.items.length || appState.page !== "cbt") return;
+      const k = (e.key || "").toLowerCase();
+      if (k === "printscreen" || ((e.ctrlKey || e.metaKey) && ["p", "s", "c", "u"].includes(k))) {
+        e.preventDefault();
+        showNotice("Screenshots, screen recording, copying, and printing are blocked during exams.", "err");
+      }
+    }
+
+    function bindExamGuards() {
+      if (appState.securityBound) return;
+      appState.securityBound = true;
+
+      if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === "function") {
+        if (!navigator.mediaDevices._origDisplay) {
+          navigator.mediaDevices._origDisplay = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+        }
+        navigator.mediaDevices.getDisplayMedia = function () {
+          return Promise.reject(new Error("Screen recording is disabled during exams."));
+        };
+      }
+
+      document.addEventListener("visibilitychange", onVisibilityCut);
+      window.addEventListener("blur", onBlurCut);
+      document.addEventListener("contextmenu", onProtectedEvent);
+      document.addEventListener("copy", onProtectedEvent);
+      document.addEventListener("selectstart", onProtectedEvent);
+      document.addEventListener("keydown", onProtectedKey);
+    }
+
+    function unbindExamGuards() {
+      if (!appState.securityBound) return;
+      appState.securityBound = false;
+
+      if (navigator.mediaDevices && navigator.mediaDevices._origDisplay) {
+        navigator.mediaDevices.getDisplayMedia = navigator.mediaDevices._origDisplay;
+      }
+
+      document.removeEventListener("visibilitychange", onVisibilityCut);
+      window.removeEventListener("blur", onBlurCut);
+      document.removeEventListener("contextmenu", onProtectedEvent);
+      document.removeEventListener("copy", onProtectedEvent);
+      document.removeEventListener("selectstart", onProtectedEvent);
+      document.removeEventListener("keydown", onProtectedKey);
+    }
+
+    function renderReviewList() {
+      const letters = ["A", "B", "C", "D"];
+      const ordered = [...appState.exam.lastReport].sort((a, b) => {
+        const rank = s => (s === "bad" ? 0 : s === "unans" ? 1 : 2);
+        return rank(a.status) - rank(b.status);
+      });
+
+      document.getElementById("review-list").innerHTML = ordered.map((item, i) => {
+        const badge = item.status === "ok"
+          ? `<span style="color:var(--green); font-weight:800;">✓ Correct</span>`
+          : item.status === "bad"
+            ? `<span style="color:var(--red); font-weight:800;">✕ Incorrect</span>`
+            : `<span style="color:var(--text-muted); font-weight:800;">• Unanswered</span>`;
+
+        const oneLineExp = item.q.explanation || `Correct choice is ${letters[item.q.answer]}. ${item.q.options[item.q.answer]}.`;
+
+        return `
+          <div class="white-card">
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+              <b>Q${i + 1} • ${item.q.subject || ""}</b>
+              ${badge}
+            </div>
+            <div class="q-prompt" style="font-size:14px;">${item.q.question}</div>
+            <div style="font-size:12px;">Your Answer: <b>${item.pick !== undefined ? `${letters[item.pick]}. ${item.q.options[item.pick]}` : "None"}</b></div>
+            <div style="font-size:12px; color:var(--green); margin-top:2px;">Correct Answer: <b>${letters[item.q.answer]}. ${item.q.options[item.q.answer]}</b></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:6px;"><b>Explanation:</b> ${oneLineExp}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProgress() {
+      const pct = appState.stats.totalAnswered
+        ? Math.round((appState.stats.correct / appState.stats.totalAnswered) * 100)
+        : 0;
+      document.getElementById("perf-ring").style.setProperty("--pct", `${pct}%`);
+      document.getElementById("perf-pct").textContent = `${pct}%`;
+      document.getElementById("perf-c").textContent = appState.stats.correct;
+      document.getElementById("perf-w").textContent = appState.stats.wrong;
+      document.getElementById("perf-t").textContent = appState.stats.totalAnswered;
+
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      document.getElementById("progress-bars").innerHTML = appState.stats.weekly.map((val, idx) => `
+        <div class="bar-col">
+          <div class="bar-fill" style="height:${Math.max(10, Math.min(100, val))}%;"></div>
+          <div class="bar-lbl">${days[idx] || ""}</div>
+        </div>
+      `).join("");
+    }
+
+    function calcPoints() {
+      const g1 = parseInt(document.getElementById("pts1").value, 10);
+      const g2 = parseInt(document.getElementById("pts2").value, 10);
+      const g3 = parseInt(document.getElementById("pts3").value, 10);
+      const bonus = (g1 === 0 || g2 === 0 || g3 === 0) ? 0 : 1;
+      const total = Math.min(16, g1 + g2 + g3 + bonus);
+      document.getElementById("pts-total").textContent = total;
+      document.getElementById("pts-formula").textContent =
+        `${g1} + ${g2} + ${g3}${bonus ? " + 1 bonus" : " (no bonus due to F)"} = ${total}/16`;
+    }
+
+    function switchGateTab(mode) {
+      const isSignup = mode === "signup";
+      document.getElementById("gate-tab-signup").classList.toggle("active", isSignup);
+      document.getElementById("gate-tab-login").classList.toggle("active", !isSignup);
+      document.getElementById("gate-signup-form").style.display = isSignup ? "block" : "none";
+      document.getElementById("gate-login-form").style.display = isSignup ? "none" : "block";
+    }
+
+    async function completeAuthentication(accountObj) {
+      appState.account = { ...appState.account, ...accountObj };
+      appState.accountCreated = true;
+      appState.authenticated = true;
+      saveJson("kp_account", appState.account);
+      saveJson("kp_account_created", true);
+      saveJson("kp_authenticated", true);
+      if (appState.account.religion) {
+        appState.jupebBio.religion = appState.account.religion;
+        saveJson("kp_jupeb_bio", appState.jupebBio);
+      }
+      populateForms();
+      syncProfileAndStats();
+      await recordUserInDirectory();
+      openPage("home");
+    }
+
+    function bindAllEvents() {
+      window.addEventListener("online", () => {
+        flushPendingQueue();
+      });
+
+      document.addEventListener("click", (e) => {
+        const pageTrigger = e.target.closest("[data-page]");
+        if (pageTrigger) {
+          openPage(pageTrigger.dataset.page);
+          return;
+        }
+
+        const optBtn = e.target.closest(".opt-card");
+        if (optBtn) {
+          appState.exam.chosen[appState.exam.idx] = parseInt(optBtn.dataset.opt, 10);
+          persistTournamentDraftIfNeeded();
+          renderExamQuestion();
+          return;
+        }
+
+        const checkBtn = e.target.closest(".theory-check-btn");
+        if (checkBtn) {
+          scoreTheoryAnswer(parseInt(checkBtn.dataset.index, 10));
+          return;
+        }
+
+        const guideBtn = e.target.closest(".theory-guide-btn");
+        if (guideBtn) {
+          const idx = parseInt(guideBtn.dataset.index, 10);
+          const el = document.getElementById(`th-guide-${idx}`);
+          if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+        }
+      });
+
+      document.getElementById("gate-tab-signup").addEventListener("click", () => switchGateTab("signup"));
+      document.getElementById("gate-tab-login").addEventListener("click", () => switchGateTab("login"));
+
+      document.getElementById("gate-signup-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        await completeAuthentication({
+          fullName: document.getElementById("gate-su-name").value.trim(),
+          dob: document.getElementById("gate-su-dob").value,
+          religion: document.getElementById("gate-su-religion").value,
+          email: document.getElementById("gate-su-email").value.trim(),
+          course: document.getElementById("gate-su-course").value.trim(),
+          university: document.getElementById("gate-su-uni").value.trim(),
+          password: document.getElementById("gate-su-pass").value
+        });
+        showNotice("Account created! You are signed in permanently.", "ok");
+      });
+
+      document.getElementById("gate-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        await pullCloudUsers();
+        const idVal = document.getElementById("gate-li-id").value.trim().toLowerCase();
+        const passVal = document.getElementById("gate-li-pass").value;
+
+        const match = appState.usersDirectory.find(u =>
+          (u.email && u.email.toLowerCase() === idVal) ||
+          (u.name && u.name.toLowerCase() === idVal)
+        );
+
+        if (!match) {
+          return showNotice("No matching account found. Check your email/name or sign up.", "err");
+        }
+        if (match.password && passVal && match.password !== passVal) {
+          return showNotice("Incorrect password for this account.", "err");
+        }
+
+        await completeAuthentication({
+          fullName: match.name || "",
+          dob: match.dob && match.dob !== "Not provided" ? match.dob : "",
+          religion: match.religion && match.religion !== "Not specified" ? match.religion : "",
+          email: match.email && match.email !== "Not provided" ? match.email : "",
+          course: match.course && match.course !== "Not specified" ? match.course : "",
+          university: match.university && match.university !== "Not specified" ? match.university : "",
+          password: match.password || passVal
+        });
+        showNotice("Logged in! Your session stays active automatically.", "ok");
+      });
+
+      document.getElementById("hdr-home-btn").addEventListener("click", () => openPage("home"));
+      document.getElementById("hdr-profile-btn").addEventListener("click", () => openPage("profile"));
+      document.getElementById("btn-start-tournament").addEventListener("click", openTournamentSubjectModal);
+      document.getElementById("btn-cancel-sat-pick").addEventListener("click", () => {
+        document.getElementById("sat-subject-modal").classList.remove("open");
+      });
+      document.getElementById("btn-confirm-sat-pick").addEventListener("click", () => {
+        startThreeSlotTournament([
+          document.getElementById("sat-slot-1").value,
+          document.getElementById("sat-slot-2").value,
+          document.getElementById("sat-slot-3").value
+        ]);
+      });
+      document.getElementById("btn-home-sat-preview").addEventListener("click", () => {
+        openPage("admin");
+        loadTournamentPreviewInAdmin();
+      });
+      document.getElementById("btn-load-sat-preview").addEventListener("click", loadTournamentPreviewInAdmin);
+      document.getElementById("btn-generate").addEventListener("click", runObjectiveGenerator);
+      document.getElementById("btn-gen-theory").addEventListener("click", runTheoryGenerator);
+      document.getElementById("btn-prev-q").addEventListener("click", () => stepQuestion(-1));
+      document.getElementById("btn-next-q").addEventListener("click", () => stepQuestion(1));
+      document.getElementById("btn-finalize-exam").addEventListener("click", () => finalizeExam("Submitted manually."));
+      document.getElementById("btn-close-winner").addEventListener("click", () => {
+        document.getElementById("winner-modal").classList.remove("open");
+      });
+
+      document.getElementById("btn-adm-toggle-lock").addEventListener("click", async () => {
+        appState.tournamentMeta.isOpen = !appState.tournamentMeta.isOpen;
+        saveJson("kp_tournament_meta", appState.tournamentMeta);
+        await pushTournamentMetaToFirebase(appState.tournamentMeta);
+        renderAdminTournamentControls();
+        renderDailyAndTournamentSpotlights();
+        showNotice(`Tournament ${appState.tournamentMeta.isOpen ? "OPENED" : "LOCKED"}.`, "info");
+      });
+
+      document.getElementById("btn-adm-new-tourney").addEventListener("click", async () => {
+        const ok = confirm("Start a NEW tournament cycle across all devices?");
+        if (!ok) return;
+
+        const num = parseInt((appState.tournamentMeta.key || "TOURNAMENT-0").replace(/\D+/g, ""), 10) + 1 || 2;
+        const nextKey = `TOURNAMENT-${num}`;
+
+        appState.tournamentMeta = {
+          key: nextKey,
+          isOpen: true,
+          activeEmails: []
+        };
+        appState.tournamentStandings[nextKey] = {};
+        saveJson("kp_tournament_meta", appState.tournamentMeta);
+        saveJson("kp_tournament_standings", appState.tournamentStandings);
+
+        await pushTournamentMetaToFirebase(appState.tournamentMeta);
+        renderAdminTournamentControls();
+        renderLeaderboard();
+        renderDailyAndTournamentSpotlights();
+        showNotice(`Started ${nextKey} and synced across devices.`, "ok");
+      });
+
+      document.getElementById("btn-copy-share").addEventListener("click", () => {
+        const txt = appState.exam.lastShareText || document.getElementById("res-share-preview").textContent;
+        if (navigator.clipboard && txt) {
+          navigator.clipboard.writeText(txt).then(() => showNotice("Result summary copied!", "ok"));
+        }
+      });
+
+      document.getElementById("btn-refresh-lb").addEventListener("click", async () => {
+        enforceMidnightPracticeReset();
+        await pullCloudLeaderboard();
+        await pullTournamentMetaFromFirebase();
+        await pullCloudTournament();
+        renderLeaderboard();
+        renderDailyAndTournamentSpotlights();
+        showNotice("Leaderboard refreshed.", "info");
+      });
+      document.getElementById("btn-adm-refresh-users").addEventListener("click", () => {
+        pullCloudUsers();
+        showNotice("Users list synced.", "info");
+      });
+
+      ["pts1", "pts2", "pts3"].forEach(id => {
+        document.getElementById(id).addEventListener("change", calcPoints);
+      });
+
+      document.getElementById("account-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        appState.account = {
+          fullName: document.getElementById("acc-fullname").value.trim(),
+          dob: document.getElementById("acc-dob").value,
+          religion: document.getElementById("acc-religion").value,
+          email: document.getElementById("acc-email").value.trim(),
+          course: document.getElementById("acc-course").value.trim(),
+          university: document.getElementById("acc-university").value.trim(),
+          password: document.getElementById("acc-password").value || appState.account.password || ""
+        };
+        appState.accountCreated = true;
+        appState.authenticated = true;
+        saveJson("kp_account_created", true);
+        saveJson("kp_authenticated", true);
+        if (appState.account.religion) {
+          appState.jupebBio.religion = appState.account.religion;
+          saveJson("kp_jupeb_bio", appState.jupebBio);
+        }
+        saveJson("kp_account", appState.account);
+        syncProfileAndStats();
+        await recordUserInDirectory();
+        showNotice("Account details saved and 3 JUPEB subjects updated.", "ok");
+        openPage("home");
+      });
+
+      document.getElementById("jupeb-info-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        appState.jupebBio = {
+          name: document.getElementById("j-name").value.trim(),
+          dob: document.getElementById("j-dob").value,
+          religion: document.getElementById("j-religion").value,
+          gender: document.getElementById("j-gender").value,
+          phone: document.getElementById("j-phone").value.trim(),
+          course: document.getElementById("j-course").value.trim(),
+          university: document.getElementById("j-uni").value.trim(),
+          combo: document.getElementById("j-combo").value.trim()
+        };
+        saveJson("kp_jupeb_bio", appState.jupebBio);
+        if (appState.jupebBio.name) appState.account.fullName = appState.jupebBio.name;
+        if (appState.jupebBio.dob) appState.account.dob = appState.jupebBio.dob;
+        if (appState.jupebBio.religion) appState.account.religion = appState.jupebBio.religion;
+        if (appState.jupebBio.course) appState.account.course = appState.jupebBio.course;
+        if (appState.jupebBio.university) appState.account.university = appState.jupebBio.university;
+        saveJson("kp_account", appState.account);
+        syncProfileAndStats();
+        await recordUserInDirectory();
+        showNotice("Candidate details saved and 3 subjects updated.", "ok");
+      });
+
+      document.getElementById("btn-admin-unlock").addEventListener("click", async () => {
+        const entered = document.getElementById("admin-pass-input").value.trim();
+        if (entered === ADMIN_PASSCODE) {
+          appState.adminUnlocked = true;
+          document.getElementById("admin-pass-input").value = "";
+          syncAdminGateView();
+          await pullTournamentMetaFromFirebase();
+          await pullCloudTournament();
+          await pullCloudUsers();
+          showNotice("Admin unlocked.", "ok");
+        } else {
+          showNotice("Incorrect admin password.", "err");
+        }
+      });
+
+      document.getElementById("btn-admin-lock").addEventListener("click", () => {
+        appState.adminUnlocked = false;
+        syncAdminGateView();
+        showNotice("Admin locked.", "info");
+      });
+
+      document.getElementById("btn-save-announcement").addEventListener("click", async () => {
+        const msg = document.getElementById("adm-announcement-input").value.trim();
+        appState.announcement = msg;
+        saveJson("kp_announcement", msg);
+        renderAnnouncementBanner();
+        if (hasFirebaseConfigured()) {
+          try {
+            await fetch(fbUrl("announcement"), {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message: msg, updatedAt: Date.now() })
+            });
+          } catch (_) {}
+        }
+        showNotice(msg ? "Broadcast announcement published." : "Broadcast announcement cleared.", "ok");
+      });
+
+      document.getElementById("btn-clear-announcement").addEventListener("click", async () => {
+        document.getElementById("adm-announcement-input").value = "";
+        appState.announcement = "";
+        saveJson("kp_announcement", "");
+        renderAnnouncementBanner();
+        if (hasFirebaseConfigured()) {
+          try {
+            await fetch(fbUrl("announcement"), {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message: "", updatedAt: Date.now() })
+            });
+          } catch (_) {}
+        }
+        showNotice("Broadcast announcement cleared.", "info");
+      });
+
+      document.getElementById("adm-sub-flag").addEventListener("change", (e) => {
+        appState.subscriptionsEnabled = e.target.value === "true";
+        saveJson("kp_sub_flag", appState.subscriptionsEnabled);
+        showNotice(`Subscription flag set to ${appState.subscriptionsEnabled ? "Enabled" : "Disabled"}.`, "info");
+      });
+
+      document.getElementById("btn-adm-save").addEventListener("click", () => {
+        const subj = document.getElementById("adm-subject").value;
+        const q = document.getElementById("adm-q").value.trim();
+        const optsRaw = document.getElementById("adm-opts").value.split(",").map(s => s.trim()).filter(Boolean);
+        const ans = parseInt(document.getElementById("adm-ans").value, 10) || 0;
+        if (!q || optsRaw.length < 4) return showNotice("Enter a question and 4 comma-separated options.", "err");
+
+        const added = appendUniqueQuestions([{
+          subject: subj,
+          question: q,
+          options: optsRaw.slice(0, 4),
+          answer: Math.min(3, Math.max(0, ans)),
+          explanation: "Added in Admin."
+        }], subj);
+
+        document.getElementById("adm-q").value = "";
+        document.getElementById("adm-opts").value = "";
+        showNotice(added ? "Question saved to bank." : "Duplicate question skipped.", added ? "ok" : "info");
+      });
+
+      document.getElementById("btn-reset-stats").addEventListener("click", () => {
+        try { localStorage.removeItem("kp_stats"); } catch (_) {}
+        appState.stats = { tests: 0, correct: 0, wrong: 0, totalAnswered: 0, weekly: [0, 0, 0, 0, 0, 0, 0] };
+        syncProfileAndStats();
+        renderProgress();
+        showNotice("Local progress reset.", "info");
+      });
+    }
+
+    enforceMidnightPracticeReset();
+    setInterval(async () => {
+      const before = appState.leaderboardFeed.dayKey;
+      enforceMidnightPracticeReset();
+      if (appState.leaderboardFeed.dayKey !== before) {
+        renderLeaderboard();
+        renderDailyAndTournamentSpotlights();
+      }
+      await flushPendingQueue();
+      await pullTournamentMetaFromFirebase();
+      await pullCloudTournament();
+    }, 15000);
+
+    bindAllEvents();
+    populateForms();
+    renderAnnouncementBanner();
+    renderNovelsList();
+    syncProfileAndStats();
+    renderLeaderboard();
+    calcPoints();
+
+    if (appState.authenticated && (appState.account.fullName || appState.account.email || appState.jupebBio.name)) {
+      openPage("home");
+    } else {
+      appState.authenticated = false;
+      saveJson("kp_authenticated", false);
+      openPage("entry-gate");
+    }
+
+    pullAnnouncementFromFirebase();
+    pullCloudLeaderboard();
+    pullTournamentMetaFromFirebase().then(() => pullCloudTournament());
+    flushPendingQueue();
+    if (appState.authenticated) recordUserInDirectory();
+  </script>
+</body>
+</html>
